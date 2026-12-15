@@ -1,403 +1,101 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chris Broussard - Acrylic Paintings (Austin, TX)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      figcaption h3 + span,
-      figcaption h4 + span {
-        display: none;
-      }
-      .artist-statement-title {
-        font-family: "Dancing Script", cursive;
-        letter-spacing: 0.01em;
-        line-height: 1.1;      }
-      .quote-script {
-        font-family: "Dancing Script", cursive;
-        font-size: 2rem;
-        line-height: 1.3;
-      }
-     #gallery figure figcaption {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-          "title size"
-          "statement statement";
-        column-gap: 0.75rem;
-        row-gap: 0.35rem;    }
-     #gallery figure figcaption > h4 {
-        grid-area: title;
-        margin-top: 0;
-        margin-bottom: 0;      }
-      #gallery figure figcaption > p.text-sm {
-        grid-area: size;
-        margin-top: 0;
-        margin-bottom: 0;
-        text-align: right;
-        white-space: nowrap;      }
-      #gallery figure figcaption > p.text-xs {
-        grid-area: statement;
-        margin-top: 0.2rem;      }
-    </style>
-    <meta
-      name="description"
-      content="Chris Broussard is a local Austin, Texas artist specializing in professional, high-quality Acrylic paintings. View selected works and contact for availability."
-    />
-      <style>
-      .page-guide { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:36px; }
-      .page-guide-card { display:flex; flex-direction:column; position:relative; overflow:hidden; min-height:290px; padding:28px; border:1px solid rgba(var(--card-rgb),.3); border-radius:20px; background:radial-gradient(ellipse at top right,rgba(var(--card-rgb),.18),transparent 72%),#111116; text-decoration:none; transition:transform .2s,border-color .2s,background-color .2s; }
-      .page-guide-card:hover { transform:translateY(-4px); border-color:var(--card-accent); background-color:#1a1820; }
-      .page-guide-card:focus-visible { outline:3px solid var(--card-accent); outline-offset:5px; }
-      .page-guide-number { color:var(--card-accent); font-size:12px; letter-spacing:.18em; margin-bottom:28px; }
-      .page-guide-card h3 { color:#fff; font-size:24px; font-weight:600; line-height:1.25; }
-      .page-guide-card p { color:#c5c3cc; font-size:14px; line-height:1.75; margin:14px 0 26px; }
-      .page-guide-link { margin-top:auto; display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--card-accent); font-size:13px; font-weight:600; }
-      .page-guide-link span { font-size:22px; }
-      #about-artist,#contact,#work { scroll-margin-top:100px; }
-      @media(max-width:900px) { .page-guide { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-      @media(max-width:560px) { .page-guide { grid-template-columns:1fr; gap:16px; } .page-guide-card { min-height:250px; padding:24px; } }
-      @media(prefers-reduced-motion:reduce) { .page-guide-card { transition:none; } .page-guide-card:hover { transform:none; } }
-    </style>
-  </head>
-  <body class="min-h-screen bg-black text-white antialiased">
-    <header class="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <a href="#top" class="inline-flex items-baseline gap-3">
-          <span class="text-sm font-semibold tracking-tight text-white sm:text-base">Chris Broussard</span>
-          <span class="text-xs font-medium tracking-wide text-white/60 sm:text-sm">Acrylic Paintings • Austin, TX</span>
-        </a>
-        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Primary">
-          <a href="gallery.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Gallery</a>
-          <a href="colors.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">By Color</a>
-          <a href="digital-futures.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Digital Futures</a>
-          <a href="curated-spaces.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">For Designers</a>
-          <a href="index.html#about-artist" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">About the Artist</a>
-          <a href="index.html#contact" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Contact</a>
-          <a href="buying-art.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">How to Buy</a>
-        </nav>
-      </div>
-    </header>
-    <main id="top">
-      <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <div class="mx-auto max-w-2xl text-center">
-          <p class="mb-3 text-lg tracking-wide text-white/70">Welcome to the world of</p>
-          <p class="artist-statement-title text-5xl font-semibold tracking-tight text-white sm:text-6xl mb-1">ChaoticColorDesigns</p>
-          <h1 class="text-lg font-bold tracking-tight text-white sm:text-xl">
-            Professional, high-quality Acrylic paintings.
-          </h1>
-          <p class="mt-3 text-base leading-7 text-white/70">
-            Explore expressive acrylic art by Austin artist Chris Broussard. Find your colors, discover the collections, and imagine art in your space.
-          </p>
-        </div>
-      </section>
-      <section class="mx-auto max-w-6xl px-4 pb-10 sm:px-6" aria-labelledby="consultant-welcome-title">
-        <div class="mx-auto max-w-4xl rounded-2xl border border-teal-300/20 bg-gradient-to-br from-teal-300/10 via-white/5 to-fuchsia-400/10 px-6 py-8 text-center sm:px-10">
-          <p class="text-xs font-semibold uppercase tracking-[.2em] text-teal-200">A portfolio designed with you in mind</p>
-          <h2 id="consultant-welcome-title" class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Art Consultants, Welcome</h2>
-          <p class="mx-auto mt-4 max-w-3xl text-base leading-7 text-white/75">This portfolio was designed with art consultants and design professionals in mind. Explore collections by style, browse by color, and discover curated atmospheres to help you find artwork that connects with your client's vision. From a single statement piece to a coordinated selection for a home, workplace, or hospitality setting, these pages offer a starting point for imagining the right art in the right space.</p>
-          <p class="mx-auto mt-3 max-w-3xl text-sm leading-6 text-white/65">Have a project in mind? I'd welcome a conversation about artwork availability, custom sizes, and the colors and mood you're looking for.</p>
-          <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="curated-spaces.html" class="inline-flex rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200">Explore curated spaces</a>
-            <a href="#contact" class="inline-flex rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200">Let's discuss your project</a>
-          </div>
-        </div>
-      </section>
-      <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6" aria-label="Art in a hotel lobby">
-        <figure class="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-          <img src="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png?v=20260905a" alt="Crimson Current artwork displayed in a luxury hotel lobby" class="block h-auto w-full" />
-          <figcaption class="px-5 py-4 text-center text-sm text-white/70">Chaos Never Looked So Good</figcaption>
-        </figure>
-      </section>
-      <section id="work" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16" aria-labelledby="explore-title">
-        <div class="text-center">
-          <h2 id="explore-title" class="artist-statement-title text-4xl text-white sm:text-5xl">Individual Collectors Welcome</h2>
-          <p class="mt-3 text-base leading-7 text-white/70">Explore the gallery and find a piece you’d love to live with.</p>
-        </div>
-        <div class="mx-auto mt-6 max-w-2xl text-center">
-          <p class="text-base leading-7 text-white/75">Choose a signed giclée print on cotton rag paper or a canvas print, available stretched or unstretched. You can request a custom size to fit your space.</p>
-          <a href="buying-art.html" class="mt-3 inline-block rounded-xl border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">How to Buy My Art</a>
-        </div>
-        <div class="page-guide">
-          <a class="page-guide-card" href="gallery.html" style="--card-accent:#e879bd;--card-rgb:232,121,189">
-            <span class="page-guide-number" aria-hidden="true">01</span>
-            <h3>Explore the Gallery</h3>
-            <p>Discover the paintings, explore each collection, and find the piece that speaks to you.</p>
-            <span class="page-guide-link">Browse the collections<span aria-hidden="true">&#8599;</span></span>
-          </a>
-          <a class="page-guide-card" href="colors.html" style="--card-accent:#b7a3ff;--card-rgb:183,163,255">
-            <span class="page-guide-number" aria-hidden="true">02</span>
-            <h3>Find Your Colors</h3>
-            <p>Follow the colors you love to artwork that feels at home in your world.</p>
-            <span class="page-guide-link">Explore by color<span aria-hidden="true">&#8599;</span></span>
-          </a>
-          <a class="page-guide-card" href="curated-spaces.html" style="--card-accent:#7eddd2;--card-rgb:126,221,210">
-            <span class="page-guide-number" aria-hidden="true">03</span>
-            <h3>Art for Your Space</h3>
-            <p>Explore coordinated artwork for homes, workplaces, and hospitality spaces.</p>
-            <span class="page-guide-link">Explore curated spaces<span aria-hidden="true">&#8599;</span></span>
-          </a>
-          <a class="page-guide-card" href="digital-futures.html" style="--card-accent:#85b7ff;--card-rgb:133,183,255">
-            <span class="page-guide-number" aria-hidden="true">04</span>
-            <h3>Digital Futures</h3>
-            <p>Discover a different side of Chaotic Colors through the Digital Futures collection.</p>
-            <span class="page-guide-link">Discover Digital Futures<span aria-hidden="true">&#8599;</span></span>
-          </a>
-          <a class="page-guide-card" href="#about-artist" style="--card-accent:#f1be78;--card-rgb:241,190,120">
-            <span class="page-guide-number" aria-hidden="true">05</span>
-            <h3>Meet the Artist</h3>
-            <p>Get to know Chris Broussard and the lifelong love of color behind the work.</p>
-            <span class="page-guide-link">Read the artist story<span aria-hidden="true">&#8599;</span></span>
-          </a>
-          <a class="page-guide-card" href="#contact" style="--card-accent:#efa4ad;--card-rgb:239,164,173">
-            <span class="page-guide-number" aria-hidden="true">06</span>
-            <h3>Get in Touch</h3>
-            <p>Have a painting in mind? Ask about availability or start a conversation about your space.</p>
-            <span class="page-guide-link">Start a conversation<span aria-hidden="true">&#8599;</span></span>
-          </a>
-        </div>
-      </section>
-      <section id="about" class="mx-auto max-w-6xl border-t border-white/10 px-4 py-12 sm:px-6">
-        <div class="mx-auto max-w-4xl">
-          <h2 class="artist-statement-title text-center text-4xl text-white sm:text-5xl">Artist Statement</h2>
-          <div class="mt-8 space-y-4 text-center">
-            <p class="text-sm leading-6 text-white/70">
-              Art has been my shadow since I could walk, but it found its most potent expression through the study of Kinetic Arrest. My work is an orchestration of collisions between molecular chemistry and creative intuition. By manipulating surface tension and fluid dynamics, I capture movement suspended in time, resulting in patterns that mimic the complex vibrations found in nature.
-            </p>
-            <p class="text-sm leading-6 text-white/70">
-              I do not paint static images; I facilitate environments where pigments can interact, compete, and eventually find equilibrium. My deep-rooted mastery of color theory allows me to predict these interactions while leaving enough room for the organic "chaos" that defines my style. Each series represents a rigorous exploration of theme and methodology, bridging the gap between scientific precision and abstract emotion.
-            </p>
-            <p class="quote-script text-white/70">
-              "Art should be an invitation to wonder."
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="border-t border-white/10 bg-black">
-        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
-            <div class="max-w-xl">
-              <h2 class="text-xl font-semibold tracking-tight text-white sm:text-2xl">Contact</h2>
-              <p class="mt-2 text-xs italic leading-6 text-white/60">
-                <span style="font-size:1.15em;">Reproductions are gallery-quality <b>Giclée</b> prints on canvas using pigment-based inks that resist UV light. Each canvas is stretched over a form and inset within a floating frame for a finished presentation.</span> Each piece purchased will be hand signed, numbered, and receive a COA. For inquiries about availability, special request, or custom work, please contact me and let's talk. If needing a custom size, send a request and let me know.
-              </p>
-              <a
-                href="mailto:ChaoticColorDesigns@gmail.com"
-                class="mt-3 inline-flex text-xl font-semibold text-white/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                ChaoticColorDesigns@gmail.com
-              </a>
-            </div>
-            <div class="order-3 space-y-3 lg:col-span-2">
-                <div class="flex items-center gap-3 sm:gap-4">
-                  <img
-                    src="images/30%20portfolio/head%20shot.jpg"
-                    alt="Chris Broussard headshot"
-                    class="h-16 w-16 rounded-full border border-white/20 object-cover sm:h-20 sm:w-20"
-                    loading="lazy"
-                  />
-                  <h3 id="about-artist" class="text-xl font-semibold tracking-tight text-white sm:text-2xl">About the Artist</h3>
-                  <div class="flex flex-1 justify-center">
-                    <img
-                      src="images/assets/professional-artist-association-badge.jpg"
-                      alt="Professional Artist Association badge"
-                      class="h-auto w-20 sm:w-24"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <p class="text-sm leading-6 text-white/70">
-                  <strong>A Bold Departure</strong><br>
-                  At seventeen, Chris Broussard left a quiet Louisiana suburb driven by a singular ambition: to leave an indelible mark on the world. This pursuit ignited a thirty-five-year legacy as a premier hair color specialist and certified instructor in the Law of Color. For decades, Chris operated at the precise intersection of pigment and light, mastering the exacting science of chemistry to manifest the visions of others.<br><br>
-                  <strong>Listening to the Universe</strong><br>
-                  In 2024, at the pinnacle of the salon industry, a profound internal shift occurred. Semi-retirement was not a retreat, but an evolution—a courageous choice to stop dictating color and begin listening to its inherent frequency. By surrendering to the "Macro-Organic Abstraction" of fluid acrylics, Chris traded the highly controlled environment of the salon for a world where chemical reactions are volatile, high-stakes, and breathtakingly unpredictable.<br><br>
-                  <strong>The Art of Chaotic Color</strong><br>
-                  Today, as the founder of Chaotic Color Designs, Chris channels thirty-five years of technical mastery into kinetic, living works of art. Utilizing professional-grade high-flow acrylics, Chris harnesses the raw, unbridled beauty of unpredictable chemistry. Each canvas is a celebration of a life dedicated to color—now liberated to flow, collide, and vibrate in entirely one-of-a-kind formations.
-                </p>
-            </div>
-            <form id="contactForm" class="order-2 rounded-2xl border border-white/10 bg-white/5 p-6" aria-label="Contact form">
-              <div class="grid gap-4">
-                <input
-                  type="text"
-                  placeholder="Name"
-                  name="name"
-                  aria-label="Name"
-                  required
-                  class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
-                />
-                <input
-                  type="email"
-                  placeholder="Email"
-                  name="email"
-                  aria-label="Email"
-                  required
-                  class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
-                />
-                <fieldset class="min-w-0">
-                  <legend class="mb-3 text-sm font-semibold text-white">Print options</legend>
-                  <div class="grid gap-3 text-sm text-white/80">
-                    <label class="flex items-center gap-3"><input type="checkbox" name="printType" value="Giclee print" class="h-4 w-4 shrink-0 accent-teal-300" /> Gicl&eacute;e print</label>
-                    <label class="flex items-center gap-3"><input type="checkbox" name="printType" value="Canvas stretched" class="h-4 w-4 shrink-0 accent-teal-300" /> Canvas stretched</label>
-                    <label class="flex items-center gap-3"><input type="checkbox" name="printType" value="Canvas unstretched" class="h-4 w-4 shrink-0 accent-teal-300" /> Canvas unstretched</label>
-                  </div>
-                </fieldset>
-                <label class="grid gap-2 text-sm font-semibold text-white">
-                  Preferred size
-                  <input type="text" name="size" placeholder="e.g., 16 x 20 inches" class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm font-normal text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black" />
-                </label>
-                <textarea
-                  rows="5"
-                  placeholder="Message"
-                  name="message"
-                  aria-label="Message"
-                  required
-                  class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
-                ></textarea>
-                <button
-                  type="submit"
-                  class="w-full rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                >
-                  Send Message
-                </button>
-                <p class="text-xs leading-5 text-white/60">Opens your email app with your inquiry ready to send.</p>
-                <p class="mt-3 text-xs leading-5 text-white/60">
-                  Original works will be secured and sold to collectors upon request. Because of the volatile nature of the fluid process, these specific movements, color bleeds, and textures can never be replicated. When you collect a piece of ChaoticColorsDesigns, you are an elite guardian of that specific moment in time.
-                </p>
-                  <span style="font-size:1.15em;">Reproductions are gallery-quality <b>Giclée</b> prints on canvas using pigment-based inks that resist UV light. Each canvas is stretched over a form and inset within a floating frame for a finished presentation.</span>
-                  <p class="text-xs text-white/50">
-                    <strong>1. Delivery Timeline:</strong> Orders typically ship within 3-5 business days. Delivery takes 14-21 business days within the United States via insured shipping.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>2. International Shipping:</strong> Customers are responsible for all customs duties, import taxes, and local handling fees. We ship internationally with tracking at your request.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>3. Packaging and Handling:</strong> Original artwork is carefully packaged in museum-quality materials and shipped with full insurance and tracking.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>4. Quality Guarantee:</strong> Damage during shipment is covered by our shipping insurance. Contact us immediately if your piece arrives damaged.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>5. Return and Exchange Policy:</strong> Due to the hand-signed limited edition nature of these original works, all sales are final. No returns or exchanges are accepted.
-                  </p>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="border-t border-white/10 py-6 text-center text-xs text-white/40">
-      © <span id="year"></span> Chris Broussard. All rights reserved.
-    </footer>
-    <div id="lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <button id="lightbox-close" class="absolute top-4 right-4 text-white text-2xl leading-none z-10">x</button>
-      <div class="flex gap-6 items-center justify-center max-h-[90vh]">
-        <!-- Artwork image -->
-        <div class="flex-1 flex items-center justify-center">
-          <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-[45vw] rounded-lg shadow-lg object-contain" />
-        </div>
-        <!-- Mock image -->
-        <div class="flex-1 flex items-center justify-center">
-          <img id="lightbox-mock" src="" alt="" class="max-h-[85vh] max-w-[45vw] rounded-lg shadow-lg object-contain" />
-        </div>
-      </div>
-    </div>
-    <style>
-      #lightbox-mock {
-        border: 2px solid #ffff00 !important;
-        background-color: rgba(0, 0, 0, 0.2) !important;
-      }
-    </style>
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-      document.querySelectorAll("[data-scroll]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const sel = btn.getAttribute("data-scroll");
-          const el = document.querySelector(sel);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-      const lightboxMock = document.getElementById('lightbox-mock');
-      const closeBtn = document.getElementById('lightbox-close');
-      function openLightbox(src, alt, mockSrc) {
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || '';
-        // Load the matching mock image
-        const cacheBuster = 'v=' + new Date().getTime();
-        let mockPath = mockSrc || 'images/30 portfolio/mockup images/mock 5.jpg';
-        // Encode spaces/special chars in file paths for reliable loading
-        mockPath = encodeURI(mockPath);
-        const separator = mockPath.includes('?') ? '&' : '?';
-        mockPath = mockPath + separator + cacheBuster;
-        console.log('Loading mockup image:', mockPath);
-        lightboxMock.src = mockPath;
-        lightboxMock.alt = 'Gallery mockup display';
-        lightboxMock.onerror = function() {
-          console.error('Failed to load mockup image:', mockPath);
-          console.error('Image element src:', lightboxMock.src);
-        };
-        lightboxMock.onload = () => console.log('Mockup image loaded successfully:', mockPath);
-        lightbox.classList.remove('hidden');
-      }
-      function closeLightbox() {
-        lightbox.classList.add('hidden');
-        lightboxImg.src = '';
-        lightboxImg.alt = '';
-        lightboxMock.src = '';
-        lightboxMock.alt = '';
-      }
-      function addCacheBuster(path) {
-        const separator = path.includes('?') ? '&' : '?';
-        return `${path}${separator}v=${new Date().getTime()}`;
-      }
-      document.querySelectorAll('img.lightbox[data-mock]').forEach(img => {
-        const originalArtSrc = img.getAttribute('src');
-        const mockSrc = img.getAttribute('data-mock');
-        if (!originalArtSrc || !mockSrc) return;
-
-        img.setAttribute('data-art', originalArtSrc);
-        img.setAttribute('src', addCacheBuster(encodeURI(mockSrc)));
-      });
-      document.querySelectorAll('img.lightbox').forEach(img => {
-        img.addEventListener('click', () => {
-          const artworkImage = img.getAttribute('data-art') || img.src;
-          const mockImage = img.getAttribute('data-mock') || 'images/30 portfolio/mockup images/mock 5.jpg';
-          openLightbox(artworkImage, img.alt, mockImage);
-        });
-      });
-      closeBtn.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-    document.addEventListener("DOMContentLoaded", function() {
-    fetch('gallery_buttons.html')
-        .then(response => response.text())
-        .then(data => {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(data, 'text/html');
-            const buttons = doc.querySelectorAll('a');
-
-            document.querySelectorAll('h3').forEach(h3 => {
-                const artName = h3.innerText.trim().toLowerCase();
-                buttons.forEach(btn => {
-                    if (btn.innerText.toLowerCase().includes(artName)) {
-                        const btnClone = btn.cloneNode(true);
-                        btnClone.innerText = 'Buy Now';
-                        btnClone.classList.add('buy-button');
-                        btnClone.innerText = 'Buy Now';
-                        h3.parentNode.insertBefore(btnClone, h3.nextSibling);
-                    }
-                });
-            });
-        });
-});
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Broussard — Chaotic Color Designs</title>
+<script>if (["#contact","#about-artist"].includes(location.hash)) location.replace("about-contact.html"+location.search+location.hash)</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#101112;color:#f6f1e9;font:16px Arial,sans-serif;--gold:#dbc19a}
+body{margin:auto;width:89%;max-width:1440px}
+a,button{color:inherit;text-decoration:none}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit}
+a:hover,button:hover{color:var(--gold)}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{padding:32px 0}
+nav,footer{font-size:14px;color:#d3d1cc}
+.brand{font:29px Georgia,serif}
+small{display:block;font:11px/1.6 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase;color:var(--gold)}
+.brand small{font-size:10px;margin-top:5px}
+img,button{display:block;width:100%}
+.hero{max-width:min(100%,94vh);margin:auto}
+.hero img{box-shadow:0 16px 42px #0006}
+.row{margin-top:22px}
+h1,h2,h3{font:normal clamp(32px,4vw,62px)/1.1 Georgia,serif;margin:12px 0}
+h1{font-size:clamp(27px,3vw,44px);font-style:italic}
+.link{display:inline-block;border-bottom:1px solid var(--gold);padding:10px 0;font-size:15px}
+.link:after{content:' ↗';margin-left:12px;color:var(--gold)}
+section{margin:clamp(70px,10vw,155px) auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 3vw;margin:40px 0;text-align:left}
+.grid button{font:22px Georgia,serif}
+.grid img{aspect-ratio:2/3;object-fit:contain;margin-bottom:16px}
+#works{text-align:center}
+#interiors{display:grid;grid-template-columns:55% 1fr;align-items:center;gap:6vw}
+p{line-height:1.75;color:#c6c3bd;max-width:39ch}
+footer{border-top:1px solid #ffffff30;padding:35px 0 50px;flex-wrap:wrap}
+dialog{background:#101112;color:inherit;border:none;width:100%;height:100%;max-width:none;max-height:none;padding:3vh 5vw;text-align:center}
+dialog img{height:73vh;object-fit:contain;margin:1vh auto}
+dialog button{width:auto;margin-left:auto;padding:8px}
+body:has(dialog[open]){overflow:hidden}
+h3{font-size:24px;margin:0}
+@media(max-width:760px){
+header{flex-direction:column;text-align:center;padding:24px 0}
+nav{width:100%;gap:8px;font-size:13px}
+.grid{grid-template-columns:repeat(2,1fr);gap:28px 16px;margin:26px 0}
+.grid button{font-size:17px;align-self:start}
+#interiors{grid-template-columns:1fr}
+.row{align-items:start;flex-direction:column;gap:0}
+small{font-size:10px}
+}
+</style>
+<header>
+<a class="brand" href="#">Chris Broussard<small>Chaotic Color Designs</small></a>
+<nav><a href="#works">Gallery</a><a href="#interiors">Art Consultants</a><a href="about-contact.html#about-artist">About</a><a href="about-contact.html#contact">Contact</a></nav>
+</header>
+<main>
+<div class="hero">
+<button aria-label="Enlarge Crimson Current in the lobby" data-title="Crimson Current"><img src="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png" alt="Crimson Current displayed in a hotel lobby" width="1448" height="1086" style="height:auto"></button>
+<div class="row"><div><small>Crimson Current</small><h1>Chaos Never Looked So Good</h1></div>
+<a class="link" href="#works">Explore the gallery</a></div>
+</div>
+<section id="works">
+<h2>Selected Works</h2>
+<div class="grid">
+<button><img loading="lazy" src="art catalog/Blue Horizon 2 - Final.jpeg" alt="">Blue Horizon</button>
+<button><img loading="lazy" src="art catalog/Crimson Current - Final.jpg" alt="">Crimson Current</button>
+<button><img loading="lazy" src="art catalog/Life After Ice - Final.jpg" alt="">Life After Ice</button>
+<button><img loading="lazy" src="art catalog/Floral Kinetic - Final.jpg" alt="">Floral Kinetic</button>
+<button><img loading="lazy" src="art catalog/Embers in the Undertow - Final.jpg" alt="">Embers in the Undertow</button>
+<button><img loading="lazy" src="art catalog/Solar Corolla - Final.jpg" alt="">Solar Corolla</button>
+</div>
+<a class="link" href="gallery.html">View all artwork</a>
+</section>
+<section id="interiors">
+<img loading="lazy" src="images/30 portfolio/mockup images/Signature Amber Flow Lobby.png" alt="Lobby visualization featuring Amber Flow">
+<div><small>For art consultants &amp; designers</small>
+<h2>Art for Interiors</h2>
+<p>I can suggest works that pair well together and show you how they’ll look at scale.</p>
+<a class="link" href="curated-spaces.html">Explore project services</a></div>
+</section>
+</main>
+<footer><span>© Chris Broussard</span><a href="buying-art.html">Originals &amp; prints</a><a href="mailto:ChaoticColorDesigns@gmail.com">ChaoticColorDesigns@gmail.com</a></footer>
+<dialog aria-labelledby="title">
+<button autofocus>Close ×</button>
+<img alt=""><h3 id="title"></h3>
+<a class="link">Inquire about this work</a>
+</dialog>
+<script>
+const viewer=document.querySelector('dialog')
+document.querySelectorAll('main button').forEach(button=>{
+  button.onclick=()=>{
+    const image=button.querySelector('img')
+    const title=button.dataset.title||image.alt||button.textContent
+    viewer.querySelector('img').src=image.src
+    viewer.querySelector('h3').textContent=title
+    viewer.querySelector('a').href='mailto:ChaoticColorDesigns@gmail.com?subject='+encodeURIComponent('Artwork inquiry — '+title)
+    viewer.showModal()
+  }
+})
+viewer.querySelector('button').onclick=()=>viewer.close()
 </script>
-      <script src="artwork-signatures.js?v=20260905b" defer></script>
-    <script src="contact-form.js" defer></script>
-  </body>
 </html>
