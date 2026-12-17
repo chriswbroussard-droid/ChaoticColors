@@ -63,9 +63,23 @@
       @media(max-width:560px) { .page-guide { grid-template-columns:1fr; gap:16px; } .page-guide-card { min-height:250px; padding:24px; } }
       @media(prefers-reduced-motion:reduce) { .page-guide-card { transition:none; } .page-guide-card:hover { transform:none; } }
     </style>
-  </head>
+  <style>.site-head {background:#101112;color:#f6f1e9;border-bottom:1px solid #343434;padding:32px max(5.5%, (100% - 1440px)/2)}
+      .site-head,.site-head nav {display:flex;align-items:center;justify-content:space-between;gap:24px}
+      .site-head nav {font:14px Arial,sans-serif;color:#d3d1cc;flex-wrap:wrap;justify-content:center}
+      .site-head a {color:inherit;text-decoration:none;white-space:nowrap}
+      .site-head .brand {font:29px Georgia,serif}
+      .site-head small {display:block;font:10px/1.6 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase;margin-top:5px}
+      .site-head small,.site-head a:hover,.site-head [aria-current] {color:#dbc19a}
+      @media(max-width:980px){
+        .site-head {flex-direction:column;text-align:center;padding:24px 5.5%}
+        .site-head nav {gap:14px 20px;font-size:13px}
+      }</style>
+</head>
   <body class="min-h-screen bg-black text-white antialiased">
-<nav class="flex flex-wrap justify-center gap-5 bg-black py-5 text-sm sm:gap-8"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="curated-spaces.html">Art Consultants</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><main>
+<header class="site-head">
+<a class="brand" href="index.html">Chris Broussard<small>Chaotic Color Designs</small></a>
+<nav aria-label="Primary"><a href="gallery.html">Gallery</a><a href="digital-futures.html">Digital Futures</a><a href="curated-spaces.html">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
+</header><main>
 <div class="mx-auto max-w-4xl space-y-8 px-5 py-12">
                 <div class="flex items-center gap-3 sm:gap-4">
                   <img

@@ -1,295 +1,375 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Curated for Your Space | Chaotic Color Designs</title>
-    <meta name="description" content="Explore coordinated artwork groupings by atmosphere and environment for healthcare, wellness, hospitality, workplace, and residential design projects." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      .display-title { font-family: "Dancing Script", cursive; line-height: 1.05; }
-      .mood-section { scroll-margin-top: 6rem; }
-      .art-card img { transition: transform .45s ease, filter .45s ease; }
-      .art-card:hover img { transform: scale(1.035); filter: saturate(1.06); }
-      .palette-dot { width: 1rem; height: 1rem; border-radius: 9999px; box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
-      .placement-artwork { box-shadow: 0 18px 38px rgba(0,0,0,.38), 0 2px 8px rgba(0,0,0,.24); }
-      .lightbox-tab[aria-pressed="true"] { background: white; color: black; border-color: white; }
-    </style>
-  </head>
-  <body class="min-h-screen bg-black text-white antialiased">
-    <header class="sticky top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur">
-      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <a href="index.html" class="min-w-0">
-          <span class="block text-sm font-semibold tracking-tight">Chaotic Color Designs</span>
-          <span class="block text-xs text-white/50">Chris Broussard · Austin, Texas</span>
-        </a>
-        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Primary">
-          <a href="index.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Home</a>
-          <a href="gallery.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Gallery</a>
-          <a href="colors.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">By Color</a>
-          <a href="digital-futures.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Digital Futures</a>
-          <a href="index.html#about-artist" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">About the Artist</a>
-          <a href="index.html#contact" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="relative overflow-hidden border-b border-white/10">
-        <div class="absolute inset-0 opacity-50" style="background:radial-gradient(circle at 12% 18%,#174a78 0,transparent 32%),radial-gradient(circle at 88% 18%,#b56f50 0,transparent 28%),radial-gradient(circle at 58% 100%,#6b2b72 0,transparent 30%);"></div>
-        <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.02fr_.98fr] lg:items-center">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[.28em] text-white/60">A portfolio built for specification</p>
-            <h1 class="display-title mt-4 text-5xl sm:text-7xl">Curated for Your Space</h1>
-            <p class="mt-6 max-w-2xl text-lg leading-8 text-white/75">
-              See artwork in the context of a complete room—from healthcare waiting areas and corporate offices to hotel lobbies and executive lounges. Explore coordinated atmospheres that connect each piece with the architecture, furnishings, and palette around it.
-            </p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href="#moods" class="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-white/90">Explore atmospheres</a>
-
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <img src="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png" alt="Crimson Current in a hotel lobby" class="h-full min-h-80 w-full rounded-2xl border border-white/10 object-cover shadow-2xl" />
-            <img src="images/30 portfolio/mockup images/Signature Amber Flow Lobby.png" alt="Amber Flow in an office lobby" class="mt-8 h-full min-h-80 w-full rounded-2xl border border-white/10 object-cover shadow-2xl" />
-          </div>
-        </div>
-      </section>
-
-      <section id="moods" class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-          <p class="text-xs font-semibold uppercase tracking-[.24em] text-white/50">Browse by atmosphere</p>
-          <nav id="mood-links" class="mt-4 flex flex-wrap gap-2" aria-label="Atmosphere categories"></nav>
-        </div>
-      </section>
-
-      <div id="mood-sections"></div>
-
-      <section class="border-y border-white/10 bg-white/[.035]">
-        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <div class="max-w-3xl">
-            <p class="text-xs font-semibold uppercase tracking-[.25em] text-white/50">Consultant-ready support</p>
-            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">A clearer path from concept to placement.</h2>
-            <p class="mt-4 text-base leading-7 text-white/65">Each grouping can be refined around a finish schedule, brand palette, installation area, or desired emotional tone.</p>
-          </div>
-          <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <article class="rounded-2xl border border-white/10 bg-black/40 p-5"><h3 class="font-semibold">Coordinated groupings</h3><p class="mt-2 text-sm leading-6 text-white/60">Build cohesive multi-piece installations across rooms, floors, or an entire property.</p></article>
-            <article class="rounded-2xl border border-white/10 bg-black/40 p-5"><h3 class="font-semibold">Custom sizing</h3><p class="mt-2 text-sm leading-6 text-white/60">Adapt artwork proportions and scale to the architecture and intended viewing distance.</p></article>
-            <article class="rounded-2xl border border-white/10 bg-black/40 p-5"><h3 class="font-semibold">Placement visualization</h3><p class="mt-2 text-sm leading-6 text-white/60">Review artwork in context through presentation-ready interior placement mockups.</p></article>
-            <article class="rounded-2xl border border-white/10 bg-black/40 p-5"><h3 class="font-semibold">Project collaboration</h3><p class="mt-2 text-sm leading-6 text-white/60">Discuss palette direction, reproductions, licensing, and project-specific requirements.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-24">
-        <p class="display-title text-4xl sm:text-6xl">Bring the right atmosphere into focus.</p>
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/65">Share your space, palette, and project goals to begin a coordinated art proposal.</p>
-        <a href="mailto:ChaoticColorDesigns@gmail.com?subject=Curated%20Art%20Proposal" class="mt-8 inline-flex rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-white/90">Start a project conversation</a>
-      </section>
-    </main>
-
-    <footer class="border-t border-white/10 py-8 text-center text-sm text-white/45">© 2026 Chaotic Color Designs · Chris Broussard</footer>
-
-    <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center overflow-y-auto bg-black/95 p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Artwork preview">
-      <button id="lightbox-close" class="fixed right-4 top-4 z-20 rounded-full border border-white/25 bg-black/70 px-4 py-2 text-sm backdrop-blur hover:bg-white hover:text-black">Close</button>
-      <div class="my-auto w-full max-w-6xl py-12">
-        <div class="mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p id="lightbox-group" class="text-xs font-semibold uppercase tracking-[.2em] text-white/45"></p>
-            <h2 id="lightbox-title" class="mt-1 text-2xl font-semibold"></h2>
-          </div>
-          <div class="flex gap-2" aria-label="Artwork view">
-            <button id="view-space" class="lightbox-tab rounded-full border border-white/20 px-4 py-2 text-sm font-semibold" aria-pressed="true">View in Space</button>
-            <button id="view-artwork" class="lightbox-tab rounded-full border border-white/20 px-4 py-2 text-sm font-semibold" aria-pressed="false">Artwork</button>
-          </div>
-        </div>
-        <div id="placement-view" class="relative aspect-[3/2] overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-2xl">
-          <img id="placement-room" class="absolute inset-0 h-full w-full object-contain" alt="" />
-          <span id="placement-art" class="absolute flex items-center justify-center"><img id="placement-art-image" class="placement-artwork max-h-full max-w-full object-contain" alt="" /></span>
-        </div>
-        <div id="artwork-view" class="hidden aspect-[3/2] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 p-5 sm:p-10">
-          <img id="lightbox-image" class="max-h-full max-w-full object-contain" alt="" />
-        </div>
-        <p id="lightbox-note" class="mt-4 text-center text-sm text-white/50">Conceptual full-room visualization · Artwork scale and placement can be tailored to your project.</p>
-      </div>
-    </div>
-
-    <script>
-      const groups = [
-        {
-          id: 'calm-restorative', name: 'Calm & Restorative',
-          room: 'images/curated-spaces/calm-restorative-room.png', frame: [31,10,38,48],
-          use: 'Healthcare · Wellness · Spa · Patient and reflection areas',
-          copy: 'Soft blues, aqua, pale green, peach, and quiet movement create a composed visual rhythm for spaces designed around comfort and ease.',
-          palette: ['#d8edf4','#84c8d8','#9fc7b8','#f1c5ad','#eeeaf2'],
-          art: [
-            ['Life After Ice','images/30 portfolio/Fluid Frontier/Life After Ice.jpg'],
-            ['Luminous Lagoon','art catalog/Luminous Lagoon 2.JPG'],
-            ['Cobalt Continuum','art catalog/Cobalt Continuum.png'],
-            ['Cerulean Swirl','art catalog/Cerulean Swirl - Final.jpg'],
-            ['Glacier Sediment','art catalog/Glacier Sediment 2 Signed.JPG?v=20260831a'],
-            ["Neptune's Turbulence",'art catalog/Neptunes Turbulance Signed.JPG?v=20260831a']
-          ]
-        },
-        {
-          id: 'warm-welcoming', name: 'Warm & Welcoming',
-          room: 'images/curated-spaces/warm-welcoming-room.png', frame: [31,8,38,46],
-          use: 'Reception · Senior living · Hospitality · Residential',
-          copy: 'Peach, amber, gold, and grounded earth tones bring warmth and approachability to arrival spaces and shared environments.',
-          palette: ['#f3c2a9','#db9362','#c07b3c','#efd9b8','#76594b'],
-          art: [
-            ['Sunlit Stillness','images/30 portfolio/Luminous Liquidity/sunlit Stillness with Dragon Fruit.jpg'],
-            ['Desert Veins','images/Desert Veins.JPG'],
-            ['Embers in the Undertow','art catalog/Embers in the Undertow 2.JPG'],
-            ["Frost's Heart",'images/30 portfolio/Frosts Heart.jpg']
-          ]
-        },
-        {
-          id: 'bold-energizing', name: 'Bold & Energizing',
-          room: 'images/curated-spaces/bold-energizing-room.png', frame: [29,9,42,50],
-          use: 'Hotel lobby · Restaurant · Creative workplace · Social spaces',
-          copy: 'Saturated color and forceful movement establish an immediate focal point for projects that call for energy, confidence, and visual impact.',
-          palette: ['#d62b35','#f27024','#1457c4','#d33c92','#e9c832'],
-          art: [
-            ['Crimson Current','images/30 portfolio/Crimson Current.jpg'],
-            ['Bright Ignition','art catalog/Bright Ignition - Final.jpg'],
-            ['Magma Monsoon','images/30 portfolio/Chromatic Flux/Magma Monsoon.JPG'],
-            ['Tectonic Carnival','art catalog/Tectonic Carnival.jpg']
-          ]
-        },
-        {
-          id: 'biophilic-organic', name: 'Biophilic & Organic',
-          room: 'images/curated-spaces/biophilic-organic-room.png', frame: [31,9,38,48],
-          use: 'Healthcare · Hospitality · Wellness · Nature-led interiors',
-          copy: 'Botanical gestures and biomorphic structures introduce the visual language of growth, connection, and the natural world.',
-          palette: ['#709b68','#a7c684','#d79ac3','#f0c86b','#ebe7dc'],
-          art: [
-            ['Bloomquake','images/30 portfolio/Bloomquake . -.JPG'],
-            ['Floral Kinetic','art catalog/Floral Kinetic - Final.jpg'],
-            ['Orchid Faultline','art catalog/Orchid Faultline.jpg'],
-            ['Rift in Bloom','art catalog/Rift in Bloom.jpg']
-          ]
-        },
-        {
-          id: 'refined-sophisticated', name: 'Refined & Sophisticated',
-          room: 'images/curated-spaces/refined-sophisticated-room.png', frame: [30,9,40,49],
-          use: 'Executive office · Conference room · Luxury residential · Private club',
-          copy: 'Deep blues, mineral tones, restrained contrast, and elegant movement support interiors that require presence without visual noise.',
-          palette: ['#142d42','#72537f','#b89558','#dcd6cc','#2c2b2a'],
-          art: [
-            ['Nocturnal Reflection','art catalog/Nocturnal Reflection.jpg'],
-            ['Indigo Marrow','images/30 portfolio/Chromatic Flux/Indigo Marrow.JPG'],
-            ['Amethyst Abyss','art catalog/Amethyst Abyss - Website Version.JPG'],
-            ['Cobalt Continuum','art catalog/Cobalt Continuum.png']
-          ]
-        },
-        {
-          id: 'future-forward', name: 'Future-Forward',
-          room: 'images/curated-spaces/future-forward-room.png', frame: [27,14,46,43],
-          use: 'Technology · Innovation center · Modern corporate · Contemporary hospitality',
-          copy: 'Digital rhythm, prismatic color, and energized geometry give progressive environments a distinctive contemporary edge.',
-          palette: ['#0b48c8','#28a7bc','#704bc4','#ef3f8f','#f1f2f3'],
-          art: [
-            ['Prismatic Event Horizon','art catalog/Prismatic Event Horizon - Web Crop.jpg'],
-            ['Spectrum Colony','art catalog/Spectrum Colony.jpg'],
-            ['Crystals in Rebellion','images/30 portfolio/Fluid Frontier/Christals in Rebellion.JPG']
-          ]
-        }
-      ];
-
-      const links = document.querySelector('#mood-links');
-      const sections = document.querySelector('#mood-sections');
-      const lightbox = document.querySelector('#lightbox');
-      const lightboxImage = document.querySelector('#lightbox-image');
-      const placementRoom = document.querySelector('#placement-room');
-      const placementView = document.querySelector('#placement-view');
-      const artworkView = document.querySelector('#artwork-view');
-      const viewSpace = document.querySelector('#view-space');
-      const viewArtwork = document.querySelector('#view-artwork');
-
-      const placementStyle = group => {
-        const [x, y, width, height] = group.frame;
-        const scale = 0.7;
-        return `left:${x + width * (1 - scale) / 2}%;top:${y + height * (1 - scale) / 2}%;width:${width * scale}%;height:${height * scale}%;`;
-      };
-      groups.forEach((group, index) => {
-        links.insertAdjacentHTML('beforeend', `<a href="#${group.id}" class="rounded-full border border-white/15 bg-black/30 px-4 py-2 text-sm text-white/70 hover:border-white/35 hover:text-white">${group.name}</a>`);
-        const artCards = group.art.map(([title, image]) => `
-          <button class="art-card overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-left hover:border-white/25" data-image="${image}" data-title="${title}" data-group="${group.name}" data-room="${group.room}" data-placement="${placementStyle(group)}">
-            <span class="relative block aspect-[3/2] overflow-hidden bg-black/40">
-              <img src="${group.room}" alt="${group.name} full-room interior" class="absolute inset-0 h-full w-full object-contain" loading="lazy" />
-              <span class="absolute flex items-center justify-center" style="${placementStyle(group)}"><img src="${image}" alt="${title} displayed at a smaller scale on the wall" class="placement-artwork max-h-full max-w-full object-contain" loading="lazy" /></span>
-            </span>
-            <span class="block p-4 text-center text-sm font-semibold">${title}</span>
-          </button>`).join('');
-        const dots = group.palette.map(color => `<span class="palette-dot" style="background:${color}"></span>`).join('');
-        sections.insertAdjacentHTML('beforeend', `
-          <section id="${group.id}" class="mood-section border-t border-white/10 ${index % 2 ? 'bg-white/[.025]' : ''}">
-            <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-              <div class="grid gap-5 lg:grid-cols-[.75fr_1.25fr] lg:items-end">
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-[.22em] text-white/45">${group.use}</p>
-                  <h2 class="display-title mt-3 text-4xl sm:text-5xl">${group.name}</h2>
-                </div>
-                <div>
-                  <p class="max-w-3xl text-base leading-7 text-white/65">${group.copy}</p>
-                  <div class="mt-4 flex items-center gap-2" aria-label="Suggested palette">${dots}</div>
-                </div>
-              </div>
-              <div class="mt-8 grid gap-6 sm:grid-cols-2">${artCards}</div>
-            </div>
-          </section>`);
-      });
-
-      document.querySelectorAll('.art-card').forEach(card => card.addEventListener('click', () => {
-        placementRoom.src = card.dataset.room;
-        document.querySelector('#placement-art').style.cssText = card.dataset.placement;
-        document.querySelector('#placement-art-image').src = card.dataset.image;
-        document.querySelector('#placement-art-image').alt = card.dataset.title;
-        placementRoom.alt = `${card.dataset.title} in a ${card.dataset.group.toLowerCase()} interior mockup`;
-        lightboxImage.src = card.dataset.image;
-        lightboxImage.alt = `${card.dataset.title} by Chris Broussard`;
-        document.querySelector('#lightbox-group').textContent = card.dataset.group;
-        document.querySelector('#lightbox-title').textContent = card.dataset.title;
-        showPlacement();
-        lightbox.classList.remove('hidden');
-        lightbox.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }));
-
-      const showPlacement = () => {
-        placementView.classList.remove('hidden');
-        artworkView.classList.add('hidden');
-        artworkView.classList.remove('flex');
-        viewSpace.setAttribute('aria-pressed', 'true');
-        viewArtwork.setAttribute('aria-pressed', 'false');
-        document.querySelector('#lightbox-note').classList.remove('hidden');
-      };
-
-      const showArtwork = () => {
-        placementView.classList.add('hidden');
-        artworkView.classList.remove('hidden');
-        artworkView.classList.add('flex');
-        viewSpace.setAttribute('aria-pressed', 'false');
-        viewArtwork.setAttribute('aria-pressed', 'true');
-        document.querySelector('#lightbox-note').classList.add('hidden');
-      };
-
-      viewSpace.addEventListener('click', showPlacement);
-      viewArtwork.addEventListener('click', showArtwork);
-
-      const closeLightbox = () => {
-        lightbox.classList.add('hidden');
-        lightbox.classList.remove('flex');
-        document.body.style.overflow = '';
-      };
-      document.querySelector('#lightbox-close').addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
-    </script>
-      <script src="artwork-signatures.js?v=20260905b" defer></script>
-  </body>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art Consultants · Chris Broussard</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#dbc19a;--line:#ffffff26;--soft:#c9c6c1;background:#101112;color:#f6f1e9;font:15px Arial,sans-serif}
+body{margin:auto;width:89%;max-width:1440px}
+a,button{font:inherit;color:inherit;background:none;text-decoration:none;padding:0;border:none;cursor:pointer}
+button:hover,a:hover,[aria-current],[aria-pressed=true]{color:var(--gold)}
+header,nav,.actions,footer,.top,.modes,.heading{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header,footer,.heading,.top{justify-content:space-between}
+header{padding:32px 0}
+nav,footer{font-size:14px;color:#d3d1cc}
+.brand{font:29px Georgia,serif}
+small{display:block;text-transform:uppercase;letter-spacing:.21em;color:var(--gold);font:11px/1.6 Arial,sans-serif}
+.brand small{font-size:10px;margin-top:5px}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(465px,42vw,690px);background:#191817}
+.hero>img,.hero:after{position:absolute;inset:0 0 0 auto;width:72%;height:100%;object-fit:cover;object-position:center 28%;z-index:-2}
+.hero:after{content:"";width:100%;background:linear-gradient(90deg,#191817 28%,transparent 60%);z-index:-1}
+.intro{padding:42px 4%;width:56%}
+h1,h2,h3,.label{font:400 clamp(37px,4vw,65px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(46px,5.3vw,86px);margin:22px 0}
+em{color:var(--gold)}
+p{color:var(--soft);line-height:1.65;margin:16px 0 28px}
+.intro p{max-width:37ch;font-size:16px}
+.link{display:inline-block;border-bottom:1px solid var(--gold);padding:9px 0}
+.link span{color:var(--gold);margin-left:10px}
+.primary{background:var(--gold);color:#151515;padding:15px 21px;display:inline-block}
+.primary:hover{background:#f6dfbf;color:#111}
+.credit{text-align:right;color:#a6a39e;font:italic 14px Georgia,serif;margin:12px 0}
+#moods{margin:clamp(56px,7vw,110px) auto;scroll-margin-top:30px}
+.heading{margin-bottom:32px;align-items:baseline;gap:10px}
+.heading p{margin:0;font-size:14px}
+#rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tile{display:block;position:relative;text-align:left;overflow:hidden}
+.scene{position:relative;display:block}
+.wall{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.frame{position:absolute;inset:9% 27% 42%;display:grid;place-items:center}
+.frame img{display:block;max-width:100%;max-height:100%;position:absolute;box-shadow:0 3px 10px #0006,0 0 0 2px #30281c}
+.tile .scene{transition:transform .6s}
+.tile:hover .scene{transform:scale(1.035)}
+.caption{position:absolute;inset:auto 0 0;padding:19% 6% 5%;background:linear-gradient(transparent,#000d);color:white}
+.label{font-size:clamp(26px,2.5vw,42px);letter-spacing:-.02em}
+.caption:after{content:'↗';position:absolute;right:6%;bottom:23%;font-size:19px}
+.tile:hover .caption:after{color:var(--gold)}
+.use{display:block;margin-top:6px;font-size:13px;color:#e1dfdb}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-block:1px solid var(--line);padding:65px 0;align-items:center}
+.services p{max-width:51ch;margin-bottom:0}
+ul{margin:0;padding:0;list-style:none}
+li{padding:15px 0;border-bottom:1px solid var(--line);font:22px Georgia,serif}
+li:last-child{border:0}
+li span{display:inline-block;width:48px;font:12px Arial;color:var(--gold)}
+.end{text-align:center;margin:90px auto}
+.end h2{margin:16px auto}
+footer{padding:32px 0;border-top:1px solid var(--line)}
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;background:#101112;color:inherit;padding:3vh 5vw}
+body:has(dialog[open]){overflow:hidden}
+.top{margin-bottom:4vh}
+.top button,.modes button{padding:10px 0}
+.modes button[aria-pressed=true]{border-bottom:1px solid}
+.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(265px,1fr);gap:5vw;align-items:center}
+#view{margin:auto;max-width:110vh}
+#view>img{display:block;width:100%;height:72vh;object-fit:contain}
+.note{color:#aba8a2;font-size:13px;text-align:center;margin:15px 0}
+h3{font-size:clamp(36px,3.8vw,62px);margin:16px 0}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0}
+#choices img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#choices button[aria-pressed=true]{outline:1px solid;outline-offset:3px}
+#inquiry{margin-top:28px}
+#arrows{justify-content:space-between;border-bottom:1px solid var(--line);padding:18px 0;font-size:14px}
+#arrows button{font-size:24px}
+#save{display:block;padding:16px 0}
+#saved{margin-left:auto;color:var(--soft);font-size:14px}
+@media(max-width:990px){
+header{flex-direction:column;text-align:center}nav{justify-content:center;gap:14px 20px}
+#rooms{grid-template-columns:repeat(2,1fr);gap:16px}
+.hero>img{width:62%}.hero:after{background:linear-gradient(90deg,#191817 35%,transparent 65%)}
+.intro{width:61%}.actions{gap:15px;font-size:14px}
+}
+@media(max-width:740px){
+header{padding:22px 0}nav{font-size:13px}
+.hero,.layout,.services{display:block}
+.hero>img{position:static;width:100%;display:block;height:auto}
+.hero:after{display:none}.intro{width:100%;padding:26px 6% 32px}
+h1{font-size:clamp(36px,8vw,52px);margin:15px 0}
+.intro p{font-size:15px;margin-bottom:18px}
+.primary{padding:14px}.credit{font-size:12px}
+.services{padding:40px 0}ul{margin-top:22px}.end{margin:60px 0}
+.top{gap:12px;margin-bottom:12px;font-size:14px}
+.modes{gap:16px}#view>img{height:55vw}
+dialog{padding:12px 5vw 32px}
+#choices{grid-template-columns:repeat(6,1fr);margin:16px 0}
+#arrows{padding:6px 0}
+#inquiry{margin-top:14px}
+#saved{margin-left:0}
+}
+@media(max-width:570px){#rooms{grid-template-columns:1fr}.label{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.tile .scene{transition:none}}
+</style>
+<header>
+<a href="index.html" class="brand">Chris Broussard<small>Chaotic Color Designs</small></a>
+<nav aria-label="Primary"><a href="gallery.html">Gallery</a><a href="digital-futures.html">Digital Futures</a><a href="#" aria-current="page">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<section class="hero">
+<img src="images/30 portfolio/mockup images/Signature Amber Flow Lobby.png" alt="Amber Flow above a stone bench in a wood-paneled lobby">
+<div class="intro"><small>For art consultants &amp; designers</small>
+<h1>Art for<br><em>Exceptional</em><br>Spaces</h1>
+<p>Abstract art for hotels, healthcare settings, workplaces and private residences.</p>
+<div class="actions"><a class="primary" href="#moods">Explore interiors ↓</a><a class="link project" href="mailto:chaoticcolordesigns@gmail.com?subject=Art%20project%20inquiry">Project inquiry <span>↗</span></a></div>
+</div></section>
+<div class="credit">Amber Flow · Lobby visualization</div>
+<section id="moods">
+<div class="heading"><h2>Explore by atmosphere</h2><p>Choose a room to try different artworks on its walls.</p></div>
+<div id="rooms"></div>
+</section>
+<section class="services"><div><h2>Designed for<br><em>your project</em></h2>
+<p>From a single lobby wall to a collection across several floors, I can help you choose pieces that work together and show how they’ll look in your space.</p></div>
+<ul><li><span>01</span>Custom sizing</li><li><span>02</span>Coordinated collections</li><li><span>03</span>Room visualizations</li><li><span>04</span>Licensing</li></ul></section>
+<section class="end"><small>Work with Chris Broussard</small><h2>Let’s create something <em>exceptional.</em></h2>
+<p>I welcome collaborations with art consultants, interior designers, architects and commercial clients.</p>
+<a class="primary project" href="mailto:chaoticcolordesigns@gmail.com?subject=Art%20project%20inquiry">Start a project inquiry ↗</a></section>
+</main>
+<footer><span>© Chris Broussard</span><a href="gallery.html">View the gallery ↗</a><a href="contact.html">Contact the artist ↗</a></footer>
+<dialog aria-labelledby="title">
+<div class="top"><button id="close">× &nbsp; Close</button><div class="modes"><button id="space">In the room</button><button id="art">Artwork</button></div></div>
+<div class="layout"><div><div id="view"></div><p class="note" id="note"></p></div>
+<div><small id="mood"></small><h3 id="title" aria-live="polite"></h3>
+<div class="actions" id="arrows"><button id="prev" aria-label="Previous artwork">←</button><span id="count"></span><button id="next" aria-label="Next artwork">→</button></div>
+<div id="choices"></div>
+<button id="save"></button>
+<a class="primary" id="inquiry">Inquire about this work ↗</a>
+</div></div></dialog>
+<script>
+const groups=[
+  {
+    "id": "calm-restorative",
+    "name": "Calm",
+    "room": "images/curated-spaces/calm-restorative-room.png",
+    "use": "Healthcare & wellness",
+    "art": [
+      [
+        "Life After Ice",
+        "art catalog/Life After Ice - Final.jpg"
+      ],
+      [
+        "Luminous Lagoon",
+        "art catalog/Luminous Lagoon 2.JPG"
+      ],
+      [
+        "Cobalt Continuum",
+        "art catalog/Cobalt Continuum.png"
+      ],
+      [
+        "Cerulean Swirl",
+        "art catalog/Cerulean Swirl - Final.jpg"
+      ],
+      [
+        "Glacier Sediment",
+        "art catalog/Glacier Sediment 2 Signed.JPG"
+      ],
+      [
+        "Neptune's Turbulence",
+        "art catalog/Neptunes Turbulance Signed.JPG"
+      ]
+    ]
+  },
+  {
+    "id": "warm-welcoming",
+    "name": "Warm",
+    "room": "images/curated-spaces/warm-welcoming-room.png",
+    "use": "Hospitality & residential",
+    "art": [
+      [
+        "Sunlit Stillness",
+        "images/30 portfolio/Luminous Liquidity/sunlit Stillness with Dragon Fruit.jpg"
+      ],
+      [
+        "Desert Veins",
+        "images/Desert Veins.JPG"
+      ],
+      [
+        "Embers in the Undertow",
+        "art catalog/Embers in the Undertow.jpg"
+      ],
+      [
+        "Frost's Heart",
+        "art catalog/Frosts Heart - Final.jpg"
+      ]
+    ]
+  },
+  {
+    "id": "bold-energizing",
+    "name": "Bold",
+    "room": "images/curated-spaces/bold-energizing-room.png",
+    "use": "Hotels & social spaces",
+    "art": [
+      [
+        "Crimson Current",
+        "art catalog/Crimson Current - Final.jpg"
+      ],
+      [
+        "Bright Ignition",
+        "art catalog/Bright Ignition - Final.jpg"
+      ],
+      [
+        "Magma Monsoon",
+        "images/30 portfolio/Chromatic Flux/Magma Monsoon.JPG"
+      ],
+      [
+        "Tectonic Carnival",
+        "art catalog/Tectonic Carnival.jpg"
+      ]
+    ]
+  },
+  {
+    "id": "biophilic-organic",
+    "name": "Organic",
+    "room": "images/curated-spaces/biophilic-organic-room.png",
+    "use": "Nature-inspired interiors",
+    "art": [
+      [
+        "Bloomquake",
+        "art catalog/Bloomquake - Final.jpg"
+      ],
+      [
+        "Floral Kinetic",
+        "art catalog/Floral Kinetic - Final.jpg"
+      ],
+      [
+        "Orchid Faultline",
+        "art catalog/Orchid Faultline2.jpg"
+      ],
+      [
+        "Rift in Bloom",
+        "art catalog/Rift in Bloom - Final.jpg"
+      ]
+    ]
+  },
+  {
+    "id": "refined-sophisticated",
+    "name": "Refined",
+    "room": "images/curated-spaces/refined-sophisticated-room.png",
+    "use": "Executive & luxury spaces",
+    "art": [
+      [
+        "Nocturnal Reflection",
+        "art catalog/Nocturnal Reflection.jpg"
+      ],
+      [
+        "Indigo Marrow",
+        "images/30 portfolio/Chromatic Flux/Indigo Marrow.JPG"
+      ],
+      [
+        "Amethyst Abyss",
+        "art catalog/Amethyst Abyss 2.JPG"
+      ],
+      [
+        "Cobalt Continuum",
+        "art catalog/Cobalt Continuum.png"
+      ]
+    ]
+  },
+  {
+    "id": "future-forward",
+    "name": "Contemporary",
+    "room": "images/curated-spaces/future-forward-room.png",
+    "use": "Workplaces & innovation",
+    "art": [
+      [
+        "Prismatic Event Horizon",
+        "art catalog/Prismatic Event Horizon - Web Crop.jpg"
+      ],
+      [
+        "Spectrum Colony",
+        "art catalog/Spectrum Colony.jpg"
+      ],
+      [
+        "Crystals in Rebellion",
+        "images/30 portfolio/Fluid Frontier/Christals in Rebellion.JPG"
+      ]
+    ]
+  }
+]
+const $=id=>document.getElementById(id)
+const viewer=document.querySelector('dialog')
+const key='chaotic-gallery-favorites'
+let saved=new Set(),group,index=0,inRoom=true
+function readSaved(){
+ try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+}
+readSaved()
+function scene(g,i){
+ return '<span class="scene"><img class="wall" alt="" src="'+g.room+'"><span class="frame"><img alt="" src="'+g.art[i][1]+'"></span></span>'
+}
+function email(subject,message){
+ return 'mailto:chaoticcolordesigns@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Hello Chris,\n\n'+message)
+}
+function updateSaved(){
+ const picks=[...new Set(groups.flatMap(g=>g.art.map(a=>a[0])))].filter(t=>saved.has(t))
+ document.querySelector('.end .project').textContent=picks.length?'Inquire about '+picks.length+' saved '+(picks.length===1?'work':'works')+' ↗':'Start a project inquiry ↗'
+ const summary=picks.length?'\n\nMy selections:\n'+picks.join('\n'):''
+ document.querySelector('.end .project').href=email('Art project inquiry','I’d like to discuss artwork for my project.'+summary)
+ if(!group)return
+ const active=saved.has(group.art[index][0])
+ $('save').textContent=active?'♥  Saved to favorites':'♡  Save to favorites'
+ $('save').setAttribute('aria-pressed',active)
+}
+function draw(){
+ const [title,path]=group.art[index]
+ $('view').innerHTML=inRoom?scene(group,index):'<img alt="" src="'+path+'">'
+ $('view').querySelector(inRoom?'.frame img':'img').alt=title
+ $('note').textContent=inRoom?'Conceptual visualization · Scale and placement may vary.':'Artwork by Chris Broussard'
+ $('space').setAttribute('aria-pressed',inRoom)
+ $('art').setAttribute('aria-pressed',!inRoom)
+}
+function show(i){
+ index=(i+group.art.length)%group.art.length
+ const title=group.art[index][0]
+ $('title').textContent=title
+ $('mood').textContent=group.name+' · '+group.use
+ $('count').textContent=(index+1)+' of '+group.art.length
+ $('inquiry').href=email('Project inquiry — '+title,'I’m interested in '+title+' from the '+group.name+' room. Could you share sizes, availability and pricing?')
+ Array.from($('choices').children).forEach((b,n)=>b.setAttribute('aria-pressed',n===index))
+ draw()
+ updateSaved()
+}
+function openRoom(g){
+ readSaved()
+ group=g
+ inRoom=true
+ $('choices').replaceChildren()
+ g.art.forEach(([title,path],i)=>{
+ const b=document.createElement('button')
+ b.title=title
+ b.setAttribute('aria-label',title)
+ const img=new Image()
+ img.src=path
+ img.alt=''
+ b.append(img)
+ b.onclick=()=>show(i)
+ $('choices').append(b)
+ })
+ show(0)
+ viewer.showModal()
+ viewer.scrollTop=0
+}
+groups.forEach(g=>{
+ const b=document.createElement('button')
+ b.className='tile'
+ b.id=g.id
+ b.innerHTML=scene(g,0)+'<span class="caption"><span class="label">'+g.name+'</span><span class="use">'+g.use+'</span></span>'
+ b.onclick=()=>openRoom(g)
+ $('rooms').append(b)
+})
+$('save').onclick=()=>{
+ readSaved()
+ const title=group.art[index][0]
+ if(saved.has(title))saved.delete(title)
+ else saved.add(title)
+ try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}
+ updateSaved()
+}
+$('space').onclick=()=>{inRoom=true;draw()}
+$('art').onclick=()=>{inRoom=false;draw()}
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('close').onclick=()=>viewer.close()
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
+window.addEventListener('storage',()=>{readSaved();updateSaved()})
+updateSaved()
+</script>
 </html>

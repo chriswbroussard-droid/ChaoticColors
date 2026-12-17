@@ -1,1224 +1,720 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Collections | Chaotic Color Designs</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
-    <!-- Tailwind (CDN) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      figcaption h3 + span,
-      figcaption h4 + span {
-        display: none;
-      }
-      .artist-statement-title {
-        font-family: "Dancing Script", cursive;
-        letter-spacing: 0.01em;
-        line-height: 1.1;}
-      .signature-piece-label {
-        font-family: "Dancing Script", cursive;
-        text-align: center;
-        font-size: 1.15rem;
-        letter-spacing: 0.01em;
-      }
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery · Chris Broussard</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e1bf91;--line:#343434;--muted:#b3b1ac;background:#101112;color:#f5f1e9;font:15px Arial,sans-serif}
+body{width:90%;max-width:1480px;margin:auto}
+button,a,select{color:inherit;font:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover,[aria-pressed=true],nav b{color:var(--gold)}
+header,nav,.tools,.line,footer,.caption,.controls,.filters,.actions{display:flex;align-items:center;gap:24px}
+header,footer,.tools,.caption,.controls{justify-content:space-between}
+header,footer{padding:29px 0;border-bottom:1px solid var(--line)}
+nav,footer{font-size:14px;color:#d1cfca;flex-wrap:wrap}
+nav b{font-weight:400}
+.brand{font:28px Georgia,serif}
+small{display:block;font:10px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:.21em;color:var(--gold);margin-top:5px}
+h1,h2{font:normal clamp(46px,5vw,80px)/1.04 Georgia,serif;margin:0}
+.line{margin:46px 0 30px;align-items:baseline;gap:18px}
+.line span,#position,.meta{font-size:13px;color:var(--muted)}
+#saved{margin-left:auto;display:flex;align-items:center;gap:8px;align-self:center;font-size:14px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5}
+[aria-pressed=true] svg{fill:currentColor}
+.tools{margin-bottom:0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:12px;font-size:14px}
+.filters{flex-wrap:wrap;gap:0 26px}
+.filters button{padding:14px 0;border-bottom:2px solid transparent;color:#c2bfba}
+.filters button:is(:hover,[aria-pressed=true]){color:var(--gold);border-color:currentColor}
+.actions{gap:18px}
+select{background:#101112;padding:10px 2px}
+#grid{display:grid;gap:46px 2.5vw}
+.group{display:flex;align-items:flex-start;gap:2.5vw}
+article{min-width:0}
+.open,img{width:100%;display:block}
+.open{background:#191a1b;overflow:hidden}
+.open img{transition:filter .3s}
+.open:hover img{filter:brightness(1.12)}
+.caption{gap:8px;padding-top:12px}
+.caption button:first-child{text-align:left;font:clamp(18px,1.55vw,26px) Georgia,serif}
+.heart{display:grid;place-items:center;min-width:36px;min-height:36px;color:#bdb8b0}
+.meta{margin-top:4px;font-size:12px;letter-spacing:.04em}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-bottom:50px}
+dialog{background:#101112;border:0;color:inherit;width:100%;height:100%;max-width:none;max-height:none;padding:3vh 4vw}
+body:has(dialog[open]){overflow:hidden}
+.controls{margin-bottom:3vh}
+.controls button{padding:8px;font-size:16px}
+.controls .actions button{font-size:27px}
+.detail{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);align-items:center;gap:5vw}
+#stage img{height:80vh;object-fit:contain}
+h2{font-size:clamp(35px,3.6vw,62px);margin:14px 0 22px}
+p{line-height:1.65;color:#c7c4bf;max-width:45ch}
+#info{border-top:1px solid var(--line);padding-top:18px;margin-top:25px;font-size:14px}
+.cta{display:block;background:var(--gold);padding:16px 12px;text-align:center;color:#151515;margin:25px 0}
+.cta:hover{background:#f6dbb8;color:black}
+#room,#reset,.textlink{border-bottom:1px solid var(--gold);padding-bottom:5px}
+#favorite{display:flex;gap:8px;align-items:center}
+#empty{padding:60px 0;text-align:center}
+#empty p{margin:20px auto}
+[hidden]{display:none!important}
+@media(max-width:1020px){header{flex-direction:column;text-align:center}nav{justify-content:center;gap:16px}.tools{padding-bottom:10px}.filters{gap:0 16px}}
+@media(max-width:760px){
+header{padding:22px 0;gap:18px}
+.line{margin:28px 0 16px;gap:9px}
+h1{font-size:38px}
+.filters{flex-wrap:wrap;gap:0 16px;width:100%}
+.filters button{padding:9px 0}.tools,nav,#saved,.line span{font-size:13px}
+.tools{gap:6px}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 14px}
+.group{display:contents}
+article{max-width:none!important}
+.caption{align-items:start;padding-top:10px;gap:2px}
+.caption button:first-child{font-size:17px}
+.heart{min-width:28px;margin-top:-7px}
+.meta{font-size:11px}
+.detail{display:block}
+#stage img{height:42vh}
+#stage{margin-bottom:26px}
+.controls{margin-bottom:12px}
+.controls .actions{gap:8px}
+dialog{padding:10px 5vw 40px}
+footer{gap:18px}
+}
+#palette{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:14px 0 24px;font-size:14px;scroll-margin-top:14px}
+#swatches{display:flex;flex-wrap:wrap;gap:3px}
+#swatches button{display:grid;place-items:center;width:35px;height:38px}
+#swatches button::before{content:"";width:21px;height:21px;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 1px #ffffff40}
+#swatches button:hover::before,#swatches button[aria-pressed=true]::before{outline:1px solid var(--gold);outline-offset:4px}
+#swatches button[aria-pressed=true]::before{outline-width:2px}
+#toneName{color:var(--muted);font-size:13px}
+@media(max-width:760px){
+ #palette{display:grid;grid-template-columns:1fr auto;gap:6px;margin:14px 0}
+ #allColors{text-align:left}
+ #swatches{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(11,1fr);gap:0}
+ #swatches button{width:100%}
+ #swatches button::before{width:min(5vw,21px);height:min(5vw,21px)}
+}
+</style>
+<header>
+<a class="brand" href="index.html">Chris Broussard<small>Chaotic Color Designs</small></a>
+<nav><b aria-current="page">Gallery</b><a href="digital-futures.html">Digital Futures</a><a href="curated-spaces.html">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<div class="line"><h1>Gallery</h1><span id="count" aria-live="polite"></span><button id="saved" aria-pressed="false"></button></div>
+<div class="tools">
+<div class="filters" id="tabs" aria-label="Collections"></div>
+<div class="actions">
 
-      main article.overflow-hidden,
-      main figure.overflow-hidden {
-        position: relative;
-      }
-      .art-title-overlay {
-        position: static;
-        display: block;
-        width: fit-content;
-        margin: 0 auto;
-        max-width: 100%;
-        overflow: visible;
-        text-overflow: clip;
-        white-space: normal;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 9999px;
-        background: rgba(0, 0, 0, 0.55);
-        padding: 0.2rem 0.7rem;
-        text-align: center;
-        line-height: 1.35;
-      }
-
-      main article .flex.items-start.justify-between,
-      main figure .flex.items-start.justify-between {
-        flex-wrap: wrap;
-        gap: 0.4rem 0.75rem;
-      }
-      main article .flex.items-start.justify-between > div,
-      main figure .flex.items-start.justify-between > div {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-      }
-      main article .flex.items-start.justify-between > p,
-      main figure .flex.items-start.justify-between > p {
-        width: 100%;
-        max-width: none;
-        margin-top: 0.1rem;
-        text-align: left;
-      }
-    </style>
-    <meta
-      name="description"
-      content="Explore four curated collections by Austin artist Chris Broussard: Fluid Movement, Botanical Energy, Organic Structures, and Future Tides."
-    />
-  </head>
-  <body class="min-h-screen bg-black text-white antialiased">
-    <!-- Header -->
-    <header class="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <a href="index.html" class="inline-flex items-baseline gap-3">
-          <span class="text-sm font-semibold tracking-tight text-white sm:text-base">Chris Broussard</span>
-          <span class="text-xs font-medium tracking-wide text-white/60 sm:text-sm">Acrylic Paintings • Austin, TX</span>
-        </a>
-        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Primary">
-          <a href="index.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Home</a>
-          <a href="colors.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">By Color</a>
-          <a href="digital-futures.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Digital Futures</a>
-          <a href="curated-spaces.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">For Designers</a>
-          <a href="index.html#about-artist" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">About the Artist</a>
-          <a href="index.html#contact" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">Contact</a>
-          <a href="buying-art.html" class="text-sm font-medium text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">How to Buy</a>
-        </nav>
-      </div>
-    </header>
-    <main id="top">
-      <!-- Intro -->
-      <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        <div class="max-w-3xl text-center mx-auto">
-          <h1 class="artist-statement-title text-3xl text-white sm:text-4xl">
-            Four Curated Collections
-          </h1>
-          <p class="mt-3 text-base leading-7 text-white/70">
-            <strong>Chaotic creation. Purposeful placement.</strong> Explore four distinct bodies of work shaped by fluid movement, botanical energy, organic structures, and digital rhythm.
-          </p>
-          <p class="mt-3 text-base leading-7 text-white/70">
-            Created with hospitality, healthcare, workplace, and residential environments in mind, each collection offers a clear visual direction while remaining available for coordinated installations, reproductions, and project-specific sizing.
-          </p>
-          <p class="mt-3 text-base font-semibold leading-7 text-white/80">
-            Each artwork is available in custom sizes to suit your space.
-          </p>
-          <p class="mt-1 text-sm text-white/50">
-            Click on the image to see the corresponding art in detail.
-          </p>
-          <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="buying-art.html" class="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-white/90">How to Buy My Art</a>
-            <a
-              href="index.html"
-              class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-transparent px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-            >
-              Home
-            </a>
-          </div>
-        </div>
-      </section>
-      <!-- Featured Signature Piece -->
-      <section class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-        <div class="grid gap-4 lg:grid-cols-2">
-          <!-- Signature Piece -->
-          <article class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="signature-piece-label px-4 pt-1 pb-1 text-white/70">SIGNATURE PIECE</div>
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png" alt="Crimson Current displayed in a luxury hotel lobby" class="h-full w-full object-cover lightbox cursor-pointer" data-mock="images/30 portfolio/Crimson Current.jpg" loading="lazy" />
-            </div>
-            <div class="p-4">
-                <h2 class="text-center text-xl font-semibold tracking-tight text-white">Crimson Current</h2>
-                <div class="mt-2 flex items-start justify-between gap-2">
-                  <p class="text-sm leading-6 text-white/60 text-right max-w-[70%]">
-                    "The dense, swirling mass in the painting isn't just color; it’s a photograph of a hyper-active star forming region. At its core, the painting’s split composition tells the story. The top portion, with its fiery reds and deep oranges, depicts a region of immense, violent energy where newborn, massive blue-white stars are already shedding their intense ultraviolet radiation."
-                  </p>
-                </div>
-            </div>
-          </article>
-          <!-- Mock Up Display -->
-          <article class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="signature-piece-label px-4 pt-1 pb-1 text-white/70">SIGNATURE PIECE</div>
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="images/30 portfolio/mockup images/Signature Amber Flow Lobby.png" alt="Amber Flow displayed in a contemporary office lobby" class="h-full w-full object-cover lightbox cursor-pointer" data-mock="images/30 portfolio/mockup images/Amber Flow3.JPG" loading="lazy" />
-            </div>
-            <div class="p-4">
-                <h2 class="text-center text-xl font-semibold tracking-tight text-white">Amber Flow</h2>
-                <div class="mt-2 flex items-start justify-between gap-3">
-                  <p class="text-sm leading-6 text-white/60 text-right max-w-[70%]">
-                    "To the left, waves of fiery orange and russet swirl in organic patterns reminiscent of cooling lava or polished mahogany. To the right, a calmer, sandy ochre field provides a stabilizing contrast to the dark, vein-like flow that separates the two worlds."
-                  </p>
-                </div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <!-- Series 1: Aqueous Vibrations -->
-      <section id="collection-fluid" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6" aria-labelledby="series-1-title">
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 id="series-1-title" class="artist-statement-title text-center text-3xl text-white sm:text-4xl">
-              Fluid Movement
-            </h2>
-            <p class="mt-1 text-sm leading-6 text-white/60">
-              Poured works driven by movement, flow, and cellular formations. Pigment and gravity create shifting topographies that invite viewers to find stillness within the current.
-            </p>
-          </div>
-        </div>
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Blue Horizon.jpg?v=20261016" alt="Blue Horizon - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" data-mock="images/30 portfolio/mockup images/Blue Horizon 2.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex flex-col items-center justify-center gap-1 text-center">
-                <div class="buy-anchor">
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Blue Horizon</h3>
-                    <span class="text-sm text-white/60">20"x20"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">A satellite view of changing atmosphere or the churning of ocean waves.</p>
-              </div>
-            </figcaption>
-          </figure>
-                    <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-                      <div class="aspect-[4/3] w-full bg-white/5">
-                        <img src="images/30 portfolio/Fluid Frontier/Christals in Rebellion.JPG" alt="Crystals in Rebellion - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" data-mock="images/30 portfolio/mockup images/Christals in Rebellion 2.JPG" loading="lazy" />
-                      </div>
-                      <figcaption class="p-3">
-                        <div class="flex items-start justify-between gap-3">
-                          <div>
-                            <div class="flex items-center gap-2">
-                              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Crystals in Rebellion</h3>
-                              <span class="text-sm text-white/60">20&quot;x20&quot;</span>
-                            </div>
-                          </div>
-                          <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">A kinetic eruption of crystalline forms breaking free from the constraints of order, capturing the moment chaos transforms into beauty.</p>
-                        </div>
-                      </figcaption>
-                    </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Life After Ice - Final.jpg?v=20260904a" alt="Life After Ice - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" data-mock="images/30 portfolio/mockup images/life after ice 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Life After Ice</h3>
-                    <span class="text-sm text-white/60">20"x20"</span>
-                  </div>
-                  <!-- No Square link found for 'Life After Ice' -->
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">A frozon ice shelf breaking free from the only place its every known and being released out into the world.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Embers in the Undertow.jpg?v=20261016" alt="Embers in the Undertow - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer slight-zoom" data-mock="images/30 portfolio/mockup images/Embers in the Undertow 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Embers in the Undertow</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Cooling magma under the water rising to the surface to change our world forever</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Luminous Lagoon 2.JPG" alt="Luminous Lagoon - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" data-mock="images/30 portfolio/mockup images/luminous lagoon 3.jpg" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Luminous Lagoon</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">The intense sunlight refracting of the shallow coral reef showing off colors of mother nature</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Cryogenic Current.jpg?v=20260829a" alt="Cryogenic Current - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Cryogenic Current</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Glacial blues and white currents surge across the surface, carrying the cold velocity of breaking ice and open water.</p>
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <!-- Series 2: Luminous Liquidity -->
-      <!-- Combined Chromatic Flux Series (Luminous Liquidity + Chromatic Flux) -->
-      <section id="collection-future" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6" aria-labelledby="series-4-title">
-        <div>
-          <h2 id="series-4-title" class="artist-statement-title text-center text-3xl text-white sm:text-4xl">
-            Future Tides
-          </h2>
-          <p class="mt-1 text-sm leading-6 text-white/60">
-            Digital, geometric, architectural, and futuristic works shaped by rhythm, energy, and forward motion. This collection brings a contemporary edge to modern hospitality and workplace interiors.
-          </p>
-        </div>
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-<figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Untitled Future Tides - 20260910.jpg" alt="Crimson Rift — vivid red and gold abstract forms divided by a sweeping black channel, by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3 text-center">
-              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Crimson Rift</h3>
-              <p class="mt-2 text-[11px] leading-5 text-white/60">A sweeping black rift cuts through fields of fiery crimson, edged with delicate gold threads and intricate cellular forms. Like molten terrain pulling apart, the composition holds a charged balance between radiant energy and silent depth.</p>
-            </figcaption>
-          </figure>
-          <!-- All Chromatic Flux Artworks (merged, same layout) -->
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Bright Ignition - Final.jpg?v=20260904a" alt="Bright Ignition - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer slight-zoom" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Bright Ignition</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">It is a snapshot of life’s internal combustion, frozen at the moment of peak vitality. This is a visual metaphor for the friction between logic and emotion.</p>
-                <!-- Removed static large buy button for Bismuth Bloom -->
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="images/30 portfolio/Chromatic Flux/Indigo Marrow.JPG" alt="Indigo Marrow - pour painting by Chris Broussard" class="h-full w-full object-contain max-h-72 lightbox cursor-pointer medium-zoom" data-mock="images/30 portfolio/mockup images/Indigo Marrow 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Indigo Marrow</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">These cold, vibrant colors suggest a life form that thrives without sunlight, generating its own internal radiance</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Magenta Monsoon left crop.jpg?v=20260904b" alt="Magenta Monsoon - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer zoomout-target" data-mock="images/30 portfolio/mockup images/Magenta Monsoon 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Magenta Monsoon</h3>
-                    <span class="text-sm text-white/60">20"x20"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">The swirling textures show the violent interaction of fire and water,highlighting where the heat is being extinguished by the rising monsoon</p>
-              </div>
-            </figcaption>
-          </figure>
-          <!-- Now add the second Chromatic Flux series artworks, using the same layout -->
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="images/30 portfolio/Chromatic Flux/Magma Monsoon.JPG" alt="Magma Monsoon - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer zoomout-target slight-zoom" data-mock="images/30 portfolio/mockup images/Magma Monsoon 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Magma Monsoon</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Every bubble and streak of acrylic represented a year of the family’s history—messy, uncontained, and bright.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="images/Desert Veins.JPG?v=20260317d" alt="Desert Veins - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer zoomout-target" data-mock="images/30 portfolio/mockup images/desert veins.jpg?v=20260317c" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Desert Veins</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Black fissures spiderweb across the top, mimicking the parched earth of a canyon floor after a long-awaited rain has finally retreated.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="images/Solar_Echos.jpg?v=20260317d" alt="Solar Echos - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer zoomout-target" data-mock="images/30 portfolio/mockup images/Solar Echos 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Solar Echos</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Every ridge of paint captures the energy of a solar wind, radiating outward in waves of pink and orange that seem to glow against the clean white wall.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="images/30 portfolio/Luminous Liquidity/sunlit Stillness with Dragon Fruit.jpg" alt="Sunlit Stillness - pour painting by Chris Broussard" class="h-full w-full object-contain max-h-72 lightbox cursor-pointer zoomout-target medium-zoom" data-mock="images/30 portfolio/mockup images/sunlit stillness 3.jpg" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-center gap-2 mb-2">
-                <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Sunlit Stillness</h3>
-                <span class="text-sm text-white/60">18"x24"</span>
-              </div>
-              <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Erupts with a saturated yellow that mimics a midday sun, Close to the bottom right corner, a pocket of intense, seeded red-the "dragon fruit"</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Prismatic Event Horizon - Web Crop.jpg" alt="Prismatic Event Horizon - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Prismatic Event Horizon</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">A radiant vortex pulls the spectrum inward, where color, gravity, and light collapse into a single kinetic center.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Ember Wraiths.jpg?v=20260829a" alt="Ember Wraiths - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Ember Wraiths</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Flame-like figures coil through darkness, appearing and disappearing inside a field of molten gold and crimson.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Molten Cathedral.jpg?v=20260829a" alt="Molten Cathedral - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Molten Cathedral</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Molten reds and golds rise like vaulted stone, shaping a fiery sanctuary from heat, shadow, and flowing earth.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Cobalt Continuum.png" alt="Cobalt Continuum - digital abstract artwork by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Cobalt Continuum</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Layered cobalt currents sweep across a field of digital glyphs, translating motion into a sleek signal from the future.</p>
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <!-- Series 3: Molecular Flux -->
-      <section id="collection-living" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6" aria-labelledby="series-3-title">
-        <div>
-          <h2 id="series-3-title" class="artist-statement-title text-center text-3xl text-white sm:text-4xl">
-            Organic Structures
-          </h2>
-          <p class="mt-1 text-sm leading-6 text-white/60">
-            Biomorphic, geological, aquatic, and organic abstractions inspired by the repeating structures of life. These works move between the microscopic, terrestrial, and celestial.
-          </p>
-        </div>
-
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Where the Reefs Break.jpg" alt="Where the Reefs Break, a blue and coral abstract painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3 text-center">
-              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Where the Reefs Break</h3>
-              <p class="mt-2 text-[11px] leading-5 text-white/60">Pale blue currents thread through clusters of coral red, slate, and rust. The intricate cells gather and scatter like fragments of a reef where it gives way to open water.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Green Veins.jpg" alt="Green Veins, an abstract painting with dark green cells and branching pale lines by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3 text-center">
-              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Green Veins</h3>
-              <p class="mt-2 text-[11px] leading-5 text-white/60">Pale veins branch between dark green cells, with flashes of blue and yellow tracing the flow across the painting.</p>
-            </figcaption>
-          </figure>
-<figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Sapphire Sanctuary - Updated Photo.jpg?v=20260910b" alt="Sapphire Sanctuary - blue, cream, and crimson abstract artwork by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3 text-center">
-              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Sapphire Sanctuary</h3>
-              <p class="mt-2 text-[11px] leading-5 text-white/60">A luminous sapphire pool opens within a tapestry of cream, gold, and crimson forms. Like a hidden sanctuary beneath the surface, its quiet blue center offers stillness amid the intricate rhythms of organic life.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Untitled Living Forms - Pink 20260905.jpg" alt="Rose Quartz Veins - abstract painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3"><h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Rose Quartz Veins</h3></figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Aurelian Surge - Living Forms.jpg" alt="Aurelian Surge - abstract painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3"><h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Aurelian Surge</h3></figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Amethyst Abyss 2.JPG?v=20260829a" alt="Amethyst Abyss - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer zoomout-target slight-zoom" data-mock="images/30 portfolio/mockup images/amethyst abyss 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Amethyst Abyss</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Amethyst Abyss explores the structural depth of crystalline geometry through the lens of fluid motion.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Nocturnal Reflection.jpg?v=20260829a" alt="Nocturnal Reflection - pour painting by Chris Broussard" class="h-full w-full object-contain max-h-72 lightbox cursor-pointer zoomout-target medium-zoom" data-mock="images/30 portfolio/mockup images/Nocturnal Reflection 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Nocturnal Reflection</h3>
-                    <span class="text-sm text-white/60">20"x20"</span>
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">A meditative study of night and water, where deep blues and subtle reflections evoke the quiet energy of the nocturnal world.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Leviathans Armor - Updated Photo.jpg?v=20260910a" alt="Leviathan's Armor - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer zoomout-target" data-mock="images/30 portfolio/mockup images/Leviathans Armor 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Leviathan's Armor</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">The patterns resemble the skin of a mythical reptile, shifting colors to blend into a forest of light and shadow.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Crimson Current - Final.jpg?v=20260904a" alt="Crimson Current - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer zoomout-target" data-mock="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Crimson Current</h3>
-                    <span class="text-sm text-white/60">24"x36"</span>
-                  </div>
-                  <!-- No Square link found for 'Crimson Current' -->
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">This artwork captures the central, most dynamic act of creation within that cosmic nursery-the birth of a star system from chaos.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Tectonic Carnival.jpg?v=20260829a" alt="Tectonic Carnival - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Tectonic Carnival</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Red, orange, and blue cellular forms collide like shifting continents in a jubilant field of motion.</p>
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <!-- Series 4: Chromatic Flux -->
-      <!-- Series 5: Botanical Burst -->
-      <section id="collection-botanical" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16" aria-labelledby="series-5-title">
-        <div>
-          <h2 id="series-5-title" class="artist-statement-title text-center text-3xl text-white sm:text-4xl">
-            Botanical Energy
-          </h2>
-          <p class="mt-1 text-sm leading-6 text-white/60">
-            Flowers and nature-inspired imagery reimagined through fluid abstraction. Petals become energetic events of color, balancing restorative beauty with vivid visual impact.
-          </p>
-        </div>
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Sunfire Blossom.jpg" alt="Sunfire Blossom - abstract artwork by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3 text-center">
-              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Sunfire Blossom</h3>
-              <p class="mt-2 text-[11px] leading-5 text-white/60">Golden yellow and scarlet radiate through lavender and white like a blossom opening in the warmth of sunlight.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Prismatic Flourish.jpg" alt="Prismatic Flourish - abstract artwork by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3 text-center">
-              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Prismatic Flourish</h3>
-              <p class="mt-2 text-[11px] leading-5 text-white/60">Blue, green, and violet petals sweep outward from a dark center in a luminous flourish of color.</p>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Bloomquake - Final.jpg?v=20260903a" alt="Bloomquake - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer slight-zoom" data-mock="images/30 portfolio/mockup images/Bloomquake 3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Bloomquake</h3>
-                    <span class="text-sm text-white/60">18"x24"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Fluid layers of paint flow into one another like liquid magma, suggesting that the beauty is not in the bloom itself, but in the powerful forces that created it.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Vivid Pedals - Final.jpg?v=20260903a" alt="Vivid Pedals - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer vivid-pedals-zoom" data-mock="images/30 portfolio/mockup images/Vivid_Pedals_3.JPG?v=20260320a" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Vivid Pedals</h3>
-                    <span class="text-sm text-white/60">24"x36"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Pulling the eye into a swirling vortex of botanical abstraction. nsuring the explosive composition remains sophisticated rather than overwhelming.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Floral Kinetic - Final.jpg?v=20260903a" alt="Floral Kinetic - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer slight-zoom" data-mock="images/30 portfolio/mockup images/Floral_Kinetic_3.JPG" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Floral Kinetic</h3>
-                    <span class="text-sm text-white/60">16"x24"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Five blooms appear to pulsate with a life force that transcends Close to the center, an amber-gold flower serves as the gravitational heart of the piece,</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Frosts Heart - Final.jpg?v=20260903a" alt="Frost's Heart - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" data-mock="images/30 portfolio/mockup images/frost heart 2.jpg" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Frost's Heart</h3>
-                    <span class="text-sm text-white/60">20"x20"</span>
-                  </div>
-                  <div class="mt-1">
-                    <!-- Buy button will be inserted dynamically by script -->
-                  </div>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Every feathered edge of the flower suggests a delicate fragility, as if the entire image might melt if the room grew too warm.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Orchid Faultline2.jpg?v=20260905a" alt="Orchid Faultline - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Orchid Faultline</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Violet, pink, black, and silver strata fracture across the surface like a floral landscape under tectonic pressure.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Rift in Bloom - Final.jpg?v=20260903a" alt="Rift in Bloom - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Rift in Bloom</h3>
-                </div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">White and magenta erupt through black like a flower opening along a fracture, balancing elegance with sudden force.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Golden Pollen Drift - Final.jpg?v=20260903a" alt="Golden Pollen Drift - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div><h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Golden Pollen Drift</h3></div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Electric yellow streams through violet and plum like pollen carried across an illuminated botanical landscape.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Solar Corolla - Final.jpg?v=20260903a" alt="Solar Corolla - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div><h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Solar Corolla</h3></div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Radiant green and gold petals flare from a textured center, capturing a flower at its most energetic and sunlit.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Blush Awakening - Final.jpg?v=20260903a" alt="Blush Awakening - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div><h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Blush Awakening</h3></div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Blush, rose, and silvery petals unfurl from a shadowed heart, capturing the quiet drama of a flower opening into light.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Ember Garden - Final.jpg?v=20260903a" alt="Ember Garden - pour painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div><h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Ember Garden</h3></div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Fiery blossoms flare across a field of magenta and gold, transforming botanical abundance into a radiant garden at dusk.</p>
-              </div>
-            </figcaption>
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="art catalog/Wild Wonder - Final.png?v=20260904a" alt="Wild Wonder - painting by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3">
-              <div class="flex items-start justify-between gap-3">
-                <div><h3 class="art-title-overlay text-sm font-semibold text-white mb-0">Wild Wonder</h3></div>
-                <p class="text-[11px] leading-5 text-white/60 text-right max-w-[70%]">Jewel-toned blossoms glow against a midnight ground, celebrating the untamed color and quiet mystery of a garden after dark.</p>
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <!-- Contact (simple) -->
-      <section id="contact" class="border-t border-white/10 bg-black">
-        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
-            <div class="max-w-xl">
-              <h2 class="text-xl font-semibold tracking-tight text-white sm:text-2xl">Contact</h2>
-              <p class="mt-2 text-xs italic leading-6 text-white/60">
-                <span style="font-size:1.15em;">Reproductions are gallery-quality <b>Giclée</b> prints on canvas using pigment-based inks that resist UV light. Each canvas is stretched over a form and inset within a floating frame for a finished presentation.</span> Each piece purchased will be hand signed, numbered, and receive a COA. For inquiries about availability, special request, or custom work, please contact me and let's talk. If needing a custom size, send a request and let me know.
-              </p>
-              <a
-                href="mailto:ChaoticColorDesigns@gmail.com"
-                class="mt-3 inline-flex text-xl font-semibold text-white/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                ChaoticColorDesigns@gmail.com
-              </a>
-              <div class="mt-8 space-y-4">
-                <div class="flex items-center gap-3 sm:gap-4">
-                  <img
-                    src="images/30%20portfolio/head%20shot.jpg"
-                    alt="Chris Broussard headshot"
-                    class="h-16 w-16 rounded-full border border-white/20 object-cover sm:h-20 sm:w-20"
-                    loading="lazy"
-                  />
-                  <h3 class="text-xl font-semibold tracking-tight text-white sm:text-2xl">About the Artist</h3>
-                  <div class="flex flex-1 justify-center">
-                    <img
-                      src="images/assets/professional-artist-association-badge.jpg"
-                      alt="Professional Artist Association badge"
-                      class="h-auto w-20 sm:w-24"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-                <p class="text-sm leading-6 text-white/70">
-                  <strong>A Bold Departure</strong><br>
-                  At seventeen, Chris Broussard left a quiet Louisiana suburb driven by a singular ambition: to leave an indelible mark on the world. This pursuit ignited a thirty-five-year legacy as a premier hair color specialist and certified instructor in the Law of Color. For decades, Chris operated at the precise intersection of pigment and light, mastering the exacting science of chemistry to manifest the visions of others.<br><br>
-                  <strong>Listening to the Universe</strong><br>
-                  In 2024, at the pinnacle of the salon industry, a profound internal shift occurred. Semi-retirement was not a retreat, but an evolution—a courageous choice to stop dictating color and begin listening to its inherent frequency. By surrendering to the "Macro-Organic Abstraction" of fluid acrylics, Chris traded the highly controlled environment of the salon for a world where chemical reactions are volatile, high-stakes, and breathtakingly unpredictable.<br><br>
-                  <strong>The Art of Chaotic Color</strong><br>
-                  Today, as the founder of Chaotic Color Designs, Chris channels thirty-five years of technical mastery into kinetic, living works of art. Utilizing professional-grade high-flow acrylics, Chris harnesses the raw, unbridled beauty of unpredictable chemistry. Each canvas is a celebration of a life dedicated to color—now liberated to flow, collide, and vibrate in entirely one-of-a-kind formations.
-                </p>
-              </div>
-            </div>
-            <form id="contactForm" class="rounded-2xl border border-white/10 bg-white/5 p-6" aria-label="Contact form">
-              <div class="grid gap-4">
-                <input
-                  type="text"
-                  placeholder="Name"
-                  name="name"
-                  aria-label="Name"
-                  required
-                  class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
-                />
-                <input
-                  type="email"
-                  placeholder="Email"
-                  name="email"
-                  aria-label="Email"
-                  required
-                  class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
-                />
-                <fieldset class="min-w-0">
-                  <legend class="mb-3 text-sm font-semibold text-white">Print options</legend>
-                  <div class="grid gap-3 text-sm text-white/80">
-                    <label class="flex items-center gap-3"><input type="checkbox" name="printType" value="Giclee print" class="h-4 w-4 shrink-0 accent-teal-300" /> Gicl&eacute;e print</label>
-                    <label class="flex items-center gap-3"><input type="checkbox" name="printType" value="Canvas stretched" class="h-4 w-4 shrink-0 accent-teal-300" /> Canvas stretched</label>
-                    <label class="flex items-center gap-3"><input type="checkbox" name="printType" value="Canvas unstretched" class="h-4 w-4 shrink-0 accent-teal-300" /> Canvas unstretched</label>
-                  </div>
-                </fieldset>
-                <label class="grid gap-2 text-sm font-semibold text-white">
-                  Preferred size
-                  <input type="text" name="size" placeholder="e.g., 16 x 20 inches" class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm font-normal text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black" />
-                </label>
-                <textarea
-                  rows="5"
-                  placeholder="Message"
-                  name="message"
-                  aria-label="Message"
-                  required
-                  class="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
-                ></textarea>
-                <button
-                  type="submit"
-                  class="w-full rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                >
-                  Send Message
-                </button>
-                <p class="text-xs leading-5 text-white/60">Opens your email app with your inquiry ready to send.</p>
-                <p class="mt-3 text-xs leading-5 text-white/60">
-                  Original works will be secured and sold to collectors upon request. Because of the volatile nature of the fluid process, these specific movements, color bleeds, and textures can never be replicated. When you collect a piece of ChaoticColorsDesigns, you are an elite guardian of that specific moment in time.
-                </p>
-                <div class="mt-4 space-y-2 border-t border-white/20 pt-3">
-                  <p class="text-xs text-white/50">
-                    <strong>1. Delivery Timeline:</strong> Orders typically ship within 3-5 business days. Delivery takes 14-21 business days within the United States via insured shipping.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>2. International Shipping:</strong> Customers are responsible for all customs duties, import taxes, and local handling fees. We ship internationally with tracking at your request.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>3. Packaging and Handling:</strong> Original artwork is carefully packaged in museum-quality materials and shipped with full insurance and tracking.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>4. Quality Guarantee:</strong> Damage during shipment is covered by our shipping insurance. Contact us immediately if your piece arrives damaged.
-                  </p>
-                  <p class="text-xs text-white/50">
-                    <strong>5. Return and Exchange Policy:</strong> Due to the hand-signed limited edition nature of these original works, all sales are final. No returns or exchanges are accepted.
-                  </p>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="border-t border-white/10 py-6 text-center text-xs text-white/40">
-      © <span id="year"></span> Chris Broussard. All rights reserved.
-    </footer>
-    <!-- Lightbox modal -->
-    <div id="lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <button id="lightbox-close" class="absolute top-4 right-4 text-white text-2xl leading-none z-10">x</button>
-      <div class="flex gap-6 items-center justify-center max-h-[90vh]">
-        <!-- Artwork image -->
-        <div class="flex-1 flex items-center justify-center">
-          <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-[45vw] rounded-lg shadow-lg object-contain" />
-        </div>
-        <!-- Mock image -->
-        <div class="flex-1 flex items-center justify-center">
-          <img id="lightbox-mock" src="" alt="" class="max-h-[85vh] max-w-[45vw] rounded-lg shadow-lg object-contain" />
-        </div>
-      </div>
-    </div>
-    <style>
-      figcaption h3 + p,
-      figcaption h4 + p {
-        margin-top: 0.125rem !important;
-        font-size: 0.75rem !important;
-        line-height: 1rem !important;
-      }
-      figcaption p.mt-1.text-sm.text-white\/60 {
-        margin-top: 0 !important;
-      }
-      .mockup-thumb {
-        object-fit: contain !important;
-        transform: scale(1);
-        transform-origin: center;
-      }
-      .mockup-thumb.zoomout-target {
-        transform: scale(1);
-      }
-      .mockup-thumb.vivid-pedals-zoom {
-        transform: scale(1.06);
-      }
-      .mockup-thumb.slight-zoom {
-        transform: scale(1.08);
-      }
-      .mockup-thumb.medium-zoom {
-        transform: scale(1.15);
-      }
-      #lightbox-mock {
-        border: 2px solid #ffff00 !important;
-        background-color: rgba(0, 0, 0, 0.2) !important;
-      }
-    </style>
-    <script>
-      // Keep every artwork in its strongest curatorial collection while reusing
-      // the existing cards, descriptions, dimensions, and commercial mockups.
-      (() => {
-        const collectionForTitle = {
-          'Prismatic Passage': 'fluid',
-          'Rose Quartz Veins': 'living',
-          'Where the Reefs Break': 'living',
-          'Green Veins': 'living',
-          'Blue Horizon': 'fluid',
-          'Life After Ice': 'fluid',
-          'Embers Undertow': 'fluid',
-          'Luminous Lagoon': 'fluid',
-          'Cryogenic Current': 'fluid',
-          'Magenta Monsoon': 'fluid',
-          'Magma Monsoon': 'fluid',
-          'Crimson Current': 'fluid',
-          'Bloomquake': 'botanical',
-          'Vivid Pedals': 'botanical',
-          'Sunfire Blossom': 'botanical',
-          'Prismatic Flourish': 'botanical',
-          'Floral Kinetic': 'botanical',
-          'Bright Ignition': 'fluid',
-          'Orchid Faultline': 'living',
-          'Rift in Bloom': 'botanical',
-          "Frost's Heart": 'botanical',
-          'Sunlit Stillness': 'fluid',
-          'Golden Pollen Drift': 'botanical',
-          'Solar Corolla': 'botanical',
-          'Blush Awakening': 'botanical',
-          'Ember Garden': 'botanical',
-          'Wild Wonder': 'botanical',
-          'Amethyst Abyss': 'living',
-          'Indigo Marrow': 'living',
-          "Leviathan's Armor": 'living',
-          'Desert Veins': 'living',
-          'Nocturnal Reflection': 'living',
-          'Tectonic Carnival': 'living',
-          'Solar Echos': 'future',
-          'Prismatic Event Horizon': 'future',
-          'Ember Wraiths': 'future',
-          'Molten Cathedral': 'future',
-          'Cobalt Continuum': 'fluid',
-          'Crystals in Rebellion': 'future'
-        };
-
-        const sections = {
-          fluid: document.querySelector('#collection-fluid'),
-          botanical: document.querySelector('#collection-botanical'),
-          living: document.querySelector('#collection-living'),
-          future: document.querySelector('#collection-future')
-        };
-        const grids = Object.fromEntries(
-          Object.entries(sections).map(([key, section]) => [key, section?.querySelector('.mt-6.grid')])
-        );
-
-        // Complete the Fluid Movement portfolio from the organized master collection.
-        // Edited versions and exact duplicate files are represented by one finished card.
-        const fluidPortfolioAdditions = [
-          {
-            title: 'Saturated Solitude',
-            file: 'Saturated Solitude.jpg',
-            description: 'Vivid blue, lime, and magenta gather around dark, quiet pools, balancing flowing energy with moments of stillness.'
-          },
-          {
-            title: 'Scarlet Rupture',
-            file: 'Scarlet Rupture.jpg',
-            description: 'Scarlet fields part around a deep black current, their cellular edges traced with fine threads of gold.'
-          },
-          {
-            title: 'Prismatic Passage',
-            file: 'Untitled Fluid Frontier - 20260905.jpg',
-            description: 'A ribbon of gold winds through turquoise, violet, and luminous white, tracing a vivid passage through shifting pools of color.'
-          },
-          {
-            title: 'Abyssal Dawn',
-            file: 'Abyssal Dawn - Final.jpg',
-            description: 'Dark oceanic depth gives way to the first luminous movement of a new current.'
-          },
-          {
-            title: 'Abyssal Ridge',
-            file: 'Abyssal Ridge.JPG',
-            description: 'Mineral bands rise through deep water tones like a hidden ridge beneath the sea.'
-          },
-          {
-            title: 'Tidal Voltage',
-            file: 'art-22.jpeg',
-            description: 'Electric blue, white, and citrus currents collide with the charge of moving water.'
-          },
-          {
-            title: 'Cerulean Swirl',
-            file: 'Cerulean Swirl - Final.jpg',
-            description: 'Cerulean currents turn inward, gathering motion into a hypnotic aquatic spiral.'
-          },
-          {
-            title: 'Gale’s Current',
-            file: 'Gales Current - Final.jpg',
-            description: 'Wind-driven movement sweeps through fluid layers in a surge of atmospheric energy.'
-          },
-          {
-            title: 'Ignis Fatuus',
-            file: 'Ignis Fatuus - Final.jpg',
-            description: 'A wandering glow flickers across dark currents like light suspended over water.'
-          },
-          {
-            title: 'Melted Glacier',
-            file: 'MELTED GLACIER.JPG',
-            description: 'Icy strata soften into flowing bands, capturing a landscape in transformation.'
-          },
-          {
-            title: 'Sapphire Torrent',
-            file: 'Sapphire Torrent.jpg',
-            description: 'Sapphire color rushes through branching channels with the momentum of a living tide.'
-          },
-          {
-            title: 'Shallow Reef Pulse',
-            file: 'Shallow Reef Pulse.JPG',
-            description: 'Light and color pulse through shallow-water forms with the rhythm of a reef.'
-          },
-          {
-            title: 'Starlight Tides',
-            file: 'Starlight Tides - Final.jpg',
-            description: 'Cellular constellations drift through a luminous tide of color and suspended light.'
-          },
-          {
-            title: 'Verdant Veil',
-            file: 'Verdant Veil.JPG',
-            description: 'Green currents fold into a translucent veil where water and organic growth meet.'
-          },
-          {
-            title: 'Neon Estuary',
-            file: 'Neon Estuary.jpg',
-            description: 'Electric blue, green, and citrus bands stream together like luminous channels meeting the sea.'
-          },
-          {
-            title: 'Luminous Breakwater',
-            file: 'Luminous Breakwater.jpg',
-            description: 'Turquoise currents and cellular foam gather against deep blue passages in a radiant aquatic field.'
-          },
-          {
-            title: 'Bioluminescent Drift',
-            file: 'Bioluminescent Drift.jpg',
-            description: 'Violet depths carry glowing emerald and amber forms through a mysterious midnight current.'
-          },
-          {
-            title: 'Verdant Cascade',
-            file: 'Verdant Cascade.jpg',
-            description: 'Fresh turquoise, white, and leaf green descend in a bright cascade of fluid movement.'
-          }
-        ];
-
-        fluidPortfolioAdditions.forEach(({ title, file, description }) => {
-          const card = document.createElement('figure');
-          card.className = 'overflow-hidden rounded-2xl border border-white/10 bg-white/5';
-          card.dataset.fluidCatalogFile = file;
-          card.innerHTML = `
-            <div class="aspect-[4/3] w-full bg-white/5">
-              <img src="${encodeURI(`art catalog/${file}`)}" alt="${title} - abstract artwork by Chris Broussard" class="h-full w-full object-contain lightbox cursor-pointer" loading="lazy" />
-            </div>
-            <figcaption class="p-3 text-center">
-              <h3 class="art-title-overlay text-sm font-semibold text-white mb-0">${title}</h3>
-              <p class="mt-2 text-[11px] leading-5 text-white/60">${description}</p>
-            </figcaption>
-          `;
-          grids.fluid?.appendChild(card);
-        });
-
-        document.querySelectorAll('main figure').forEach((card) => {
-          const title = card.querySelector('.art-title-overlay')?.textContent.trim();
-          const destination = title && grids[collectionForTitle[title]];
-          if (destination) destination.appendChild(card);
-        });
-
-        const fluidTitlesToRemove = new Set([
-          'Abyssal Dawn',
-          'Sunlit Stillness',
-          'Cryogenic Current',
-          'Luminous Lagoon',
-          'Verdant Veil',
-          'Shallow Reef Pulse',
-          'Sapphire Torrent',
-          'Melted Glacier',
-          'Tidal Voltage',
-          'Abyssal Ridge',
-          'Neon Estuary',
-          'Luminous Breakwater'
-        ]);
-        grids.fluid?.querySelectorAll('figure').forEach((card) => {
-          const title = card.querySelector('.art-title-overlay')?.textContent.trim();
-          if (fluidTitlesToRemove.has(title)) card.remove();
-        });
-
-        const contact = document.querySelector('#contact');
-        ['fluid', 'botanical', 'living', 'future'].forEach((key) => {
-          if (sections[key] && contact) contact.before(sections[key]);
-        });
-      })();
-
-      document.getElementById("year").textContent = new Date().getFullYear();
-      // Lightbox functionality
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-      const lightboxMock = document.getElementById('lightbox-mock');
-      const closeBtn = document.getElementById('lightbox-close');
-      function openLightbox(src, alt, mockSrc) {
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || '';
-        if (!mockSrc) {
-          lightboxMock.parentElement.classList.add('hidden');
-          lightboxImg.style.maxWidth = '90vw';
-          lightbox.classList.remove('hidden');
-          return;
-        }
-        lightboxMock.parentElement.classList.remove('hidden');
-        lightboxImg.style.maxWidth = '';
-        // Load the matching mock image
-        const cacheBuster = 'v=' + new Date().getTime();
-        let mockPath = mockSrc || 'images/30 portfolio/mockup images/mock 5.jpg';
-        if (window.location.protocol !== 'file:' && !mockPath.startsWith('/') && !mockPath.startsWith('http')) {
-          mockPath = '/' + mockPath;
-        }
-        // Encode spaces/special chars in file paths for reliable loading
-        mockPath = encodeURI(mockPath);
-        const separator = mockPath.includes('?') ? '&' : '?';
-        mockPath = mockPath + separator + cacheBuster;
-        console.log('Loading mockup image:', mockPath);
-        lightboxMock.src = mockPath;
-        lightboxMock.alt = 'Gallery mockup display';
-        lightboxMock.onerror = function() {
-          const artworkTitle = lightboxImg.alt || '';
-          if (artworkTitle.includes('Luminous Lagoon')) {
-            const luminousFallback = encodeURI('images/30 portfolio/mockup images/luminous lagoon 2.jpg') + '?v=' + new Date().getTime();
-            console.warn('Fallback to Luminous Lagoon mockup:', luminousFallback);
-            lightboxMock.onerror = null;
-            lightboxMock.src = luminousFallback;
-            return;
-          }
-          console.error('Failed to load mockup image:', mockPath);
-          console.error('Image element src:', lightboxMock.src);
-        };
-        lightboxMock.onload = () => console.log('Mockup image loaded successfully:', mockPath);
-        lightbox.classList.remove('hidden');
-      }
-      function closeLightbox() {
-        lightbox.classList.add('hidden');
-        lightboxImg.src = '';
-        lightboxImg.alt = '';
-        lightboxMock.src = '';
-        lightboxMock.alt = '';
-      }
-      document.querySelectorAll('img.lightbox').forEach(img => {
-        const openFromImage = () => {
-          const artworkImage = img.src;
-          let mockImage = img.getAttribute('data-mock');
-          const artworkTitle = img.alt || '';
-          if (artworkTitle.includes('Luminous Lagoon')) {
-            mockImage = 'images/30 portfolio/mockup images/luminous lagoon 2.jpg';
-          }
-          openLightbox(artworkImage, img.alt, mockImage);
-        };
-        img.addEventListener('click', openFromImage);
-      });
-      closeBtn.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-    </script>
-      <script src="artwork-signatures.js?v=20260905b" defer></script>
-    <script src="contact-form.js" defer></script>
-  </body>
+<select id="shape" aria-label="Filter by orientation"><option value="">Orientation</option><option>Portrait</option><option>Landscape</option><option>Square</option></select>
+</div></div>
+<div id="palette" role="group" aria-label="Filter by color">
+<button id="allColors">All colors</button>
+<div id="swatches"></div><span id="toneName" aria-live="polite"></span>
+</div>
+<div id="grid"></div>
+<div id="empty" hidden><p></p><button id="reset">Show all works</button></div>
+</main>
+<footer><span>© Chris Broussard</span><a href="images/30 portfolio/mockup images/Signature Amber Flow Lobby.png">See Amber Flow in a lobby ↗</a><a href="contact.html">Contact the artist ↗</a></footer>
+<dialog aria-labelledby="title">
+<div class="controls"><button id="close">× &nbsp; Close</button><div class="actions"><button id="prev" aria-label="Previous artwork">←</button><span id="position"></span><button id="next" aria-label="Next artwork">→</button></div></div>
+<div class="detail"><div id="stage"></div><div>
+<small id="collection"></small><h2 id="title"></h2>
+<button id="room">View in a room</button>
+<p id="description"></p>
+<p id="info"></p>
+<a class="textlink" href="buying-art.html">Paper &amp; canvas print options ↗</a>
+<a class="cta" id="inquire">Inquire about this artwork ↗</a>
+<button id="favorite"></button>
+</div></div></dialog>
+<script>
+const works=[
+ {
+  "title": "Blue Horizon",
+  "group": "fluid",
+  "src": "art catalog/Blue Horizon.jpg",
+  "room": "images/30 portfolio/mockup images/Blue Horizon 2.JPG",
+  "description": "A satellite view of changing atmosphere or the churning of ocean waves.",
+  "size": "20″ × 20″",
+  "ratio": 0.808,
+  "colors": "bt"
+ },
+ {
+  "title": "Crimson Current",
+  "group": "fluid",
+  "src": "art catalog/Crimson Current - Final.jpg",
+  "room": "images/30 portfolio/mockup images/Signature Crimson Current Lobby.png",
+  "description": "This artwork captures the central, most dynamic act of creation within that cosmic nursery-the birth of a star system from chaos.",
+  "size": "24″ × 36″",
+  "ratio": 0.667,
+  "colors": "rbm"
+ },
+ {
+  "title": "Amethyst Abyss",
+  "group": "living",
+  "src": "art catalog/Amethyst Abyss 2.JPG",
+  "room": "images/30 portfolio/mockup images/amethyst abyss 3.JPG",
+  "description": "Amethyst Abyss explores the structural depth of crystalline geometry through the lens of fluid motion.",
+  "size": "18″ × 24″",
+  "ratio": 0.772,
+  "colors": "bp"
+ },
+ {
+  "title": "Vivid Petals",
+  "group": "botanical",
+  "src": "art catalog/Vivid Petals - Signed.jpg",
+  "room": "images/30 portfolio/mockup images/Vivid_Pedals_3.JPG",
+  "description": "Pulling the eye into a swirling vortex of botanical abstraction. nsuring the explosive composition remains sophisticated rather than overwhelming.",
+  "size": "24″ × 36″",
+  "ratio": 1.265,
+  "colors": "bpkm"
+ },
+ {
+  "title": "Bloomquake",
+  "group": "botanical",
+  "src": "art catalog/Bloomquake - Final.jpg",
+  "room": "images/30 portfolio/mockup images/Bloomquake 3.JPG",
+  "description": "Fluid layers of paint flow into one another like liquid magma, suggesting that the beauty is not in the bloom itself, but in the powerful forces that created it.",
+  "size": "18″ × 24″",
+  "ratio": 1.5,
+  "colors": "oynm"
+ },
+ {
+  "title": "Rift in Bloom",
+  "group": "botanical",
+  "src": "art catalog/Rift in Bloom - Final.jpg",
+  "room": "",
+  "description": "White and magenta erupt through black like a flower opening along a fracture, balancing elegance with sudden force.",
+  "size": "",
+  "ratio": 1.5,
+  "colors": "rnx"
+ },
+ {
+  "title": "Bright Ignition",
+  "group": "fluid",
+  "src": "art catalog/Bright Ignition - Final.jpg",
+  "room": "",
+  "description": "It is a snapshot of life’s internal combustion, frozen at the moment of peak vitality. This is a visual metaphor for the friction between logic and emotion.",
+  "size": "18″ × 24″",
+  "ratio": 1.0,
+  "colors": "rypm"
+ },
+ {
+  "title": "Cobalt Continuum",
+  "group": "fluid",
+  "src": "art catalog/Cobalt Continuum.png",
+  "room": "",
+  "description": "Layered cobalt currents sweep across a field of digital glyphs, translating motion into a sleek signal from the future.",
+  "size": "",
+  "ratio": 0.68,
+  "colors": "b"
+ },
+ {
+  "title": "Nocturnal Reflection",
+  "group": "living",
+  "src": "art catalog/Nocturnal Reflection.jpg",
+  "room": "images/30 portfolio/mockup images/Nocturnal Reflection 3.JPG",
+  "description": "A meditative study of night and water, where deep blues and subtle reflections evoke the quiet energy of the nocturnal world.",
+  "size": "20″ × 20″",
+  "ratio": 1.035,
+  "colors": "ybx"
+ },
+ {
+  "title": "Frost's Heart",
+  "group": "botanical",
+  "src": "art catalog/Frosts Heart - Final.jpg",
+  "room": "images/30 portfolio/mockup images/frost heart 2.jpg",
+  "description": "Every feathered edge of the flower suggests a delicate fragility, as if the entire image might melt if the room grew too warm.",
+  "size": "20″ × 20″",
+  "ratio": 1.0,
+  "colors": "n"
+ },
+ {
+  "title": "Prismatic Event Horizon",
+  "group": "future",
+  "src": "art catalog/Prismatic Event Horizon - Web Crop.jpg",
+  "room": "",
+  "description": "A radiant vortex pulls the spectrum inward, where color, gravity, and light collapse into a single kinetic center.",
+  "size": "",
+  "ratio": 1.022,
+  "colors": "prom"
+ },
+ {
+  "title": "Indigo Marrow",
+  "group": "living",
+  "src": "images/30 portfolio/Chromatic Flux/Indigo Marrow.JPG",
+  "room": "images/30 portfolio/mockup images/Indigo Marrow 3.JPG",
+  "description": "These cold, vibrant colors suggest a life form that thrives without sunlight, generating its own internal radiance",
+  "size": "18″ × 24″",
+  "ratio": 0.99,
+  "colors": "bp"
+ },
+ {
+  "title": "Crystals in Rebellion",
+  "group": "future",
+  "src": "images/30 portfolio/Fluid Frontier/Christals in Rebellion.JPG",
+  "room": "images/30 portfolio/mockup images/Christals in Rebellion 2.JPG",
+  "description": "A kinetic eruption of crystalline forms breaking free from the constraints of order, capturing the moment chaos transforms into beauty.",
+  "size": "20″ × 20″",
+  "ratio": 1.0,
+  "colors": "pyn"
+ },
+ {
+  "title": "Life After Ice",
+  "group": "fluid",
+  "src": "art catalog/Life After Ice - Final.jpg",
+  "room": "images/30 portfolio/mockup images/life after ice 3.JPG",
+  "description": "A green current slips between ridges of white and deep blue like water under a breaking ice shelf.",
+  "size": "20″ × 20″",
+  "ratio": 0.667,
+  "colors": "bgt"
+ },
+ {
+  "title": "Embers in the Undertow",
+  "group": "fluid",
+  "src": "art catalog/Embers in the Undertow.jpg",
+  "room": "images/30 portfolio/mockup images/Embers in the Undertow 3.JPG",
+  "description": "Cooling magma under the water rising to the surface to change our world forever",
+  "size": "18″ × 24″",
+  "ratio": 0.492,
+  "colors": "onx"
+ },
+ {
+  "title": "Crimson Rift",
+  "group": "future",
+  "src": "art catalog/Untitled Future Tides - 20260910.jpg",
+  "room": "",
+  "description": "A sweeping black rift cuts through fields of fiery crimson, edged with delicate gold threads and intricate cellular forms. Like molten terrain pulling apart, the composition holds a charged balance between radiant energy and silent depth.",
+  "size": "",
+  "ratio": 0.91,
+  "colors": "rx"
+ },
+ {
+  "title": "Magenta Monsoon",
+  "group": "fluid",
+  "src": "art catalog/Magenta Monsoon left crop.jpg",
+  "room": "images/30 portfolio/mockup images/Magenta Monsoon 3.JPG",
+  "description": "The swirling textures show the violent interaction of fire and water, highlighting where the heat is being extinguished by the rising monsoon",
+  "size": "20″ × 20″",
+  "ratio": 0.581,
+  "colors": "rpb"
+ },
+ {
+  "title": "Magma Monsoon",
+  "group": "fluid",
+  "src": "images/30 portfolio/Chromatic Flux/Magma Monsoon.JPG",
+  "room": "images/30 portfolio/mockup images/Magma Monsoon 3.JPG",
+  "description": "Every bubble and streak of acrylic represented a year of the family’s history—messy, uncontained, and bright.",
+  "size": "18″ × 24″",
+  "ratio": 0.732,
+  "colors": "orgm"
+ },
+ {
+  "title": "Desert Veins",
+  "group": "living",
+  "src": "images/Desert Veins.JPG",
+  "room": "images/30 portfolio/mockup images/desert veins.jpg",
+  "description": "Black fissures spiderweb across the top, mimicking the parched earth of a canyon floor after a long-awaited rain has finally retreated.",
+  "size": "18″ × 24″",
+  "ratio": 0.566,
+  "colors": "yno"
+ },
+ {
+  "title": "Solar Echos",
+  "group": "future",
+  "src": "images/Solar_Echos.jpg",
+  "room": "images/30 portfolio/mockup images/Solar Echos 3.JPG",
+  "description": "Every ridge of paint captures the energy of a solar wind, radiating outward in waves of pink and orange that seem to glow against the clean white wall.",
+  "size": "18″ × 24″",
+  "ratio": 0.751,
+  "colors": "oy"
+ },
+ {
+  "title": "Ember Wraiths",
+  "group": "future",
+  "src": "art catalog/Ember Wraiths.jpg",
+  "room": "",
+  "description": "Flame-like figures coil through darkness, appearing and disappearing inside a field of molten gold and crimson.",
+  "size": "",
+  "ratio": 0.885,
+  "colors": "rox"
+ },
+ {
+  "title": "Molten Cathedral",
+  "group": "future",
+  "src": "art catalog/Molten Cathedral.jpg",
+  "room": "",
+  "description": "Molten reds and golds rise like vaulted stone, shaping a fiery sanctuary from heat, shadow, and flowing earth.",
+  "size": "",
+  "ratio": 1.079,
+  "colors": "orx"
+ },
+ {
+  "title": "Where the Reefs Break",
+  "group": "living",
+  "src": "art catalog/Where the Reefs Break.jpg",
+  "room": "",
+  "description": "Pale blue currents thread through clusters of coral red, slate, and rust. The intricate cells gather and scatter like fragments of a reef where it gives way to open water.",
+  "size": "",
+  "ratio": 0.987,
+  "colors": "btx"
+ },
+ {
+  "title": "Green Veins",
+  "group": "living",
+  "src": "art catalog/Green Veins.jpg",
+  "room": "",
+  "description": "Pale veins branch between dark green cells, with flashes of blue and yellow tracing the flow across the painting.",
+  "size": "",
+  "ratio": 1.35,
+  "colors": "gnx"
+ },
+ {
+  "title": "Sapphire Sanctuary",
+  "group": "living",
+  "src": "art catalog/Sapphire Sanctuary - Updated Photo.jpg",
+  "room": "",
+  "description": "A luminous sapphire pool opens within a tapestry of cream, gold, and crimson forms. Like a hidden sanctuary beneath the surface, its quiet blue center offers stillness amid the intricate rhythms of organic life.",
+  "size": "",
+  "ratio": 0.77,
+  "colors": "bkm"
+ },
+ {
+  "title": "Rose Quartz Veins",
+  "group": "living",
+  "src": "art catalog/Untitled Living Forms - Pink 20260905.jpg",
+  "room": "",
+  "description": "Blush and charcoal bands sweep across a field of fine white cells.",
+  "size": "",
+  "ratio": 0.785,
+  "colors": "kp"
+ },
+ {
+  "title": "Aurelian Surge",
+  "group": "living",
+  "src": "art catalog/Aurelian Surge - Living Forms.jpg",
+  "room": "",
+  "description": "Slashes of gold and vermilion cross a dark mineral ground.",
+  "size": "",
+  "ratio": 0.794,
+  "colors": "or"
+ },
+ {
+  "title": "Leviathan's Armor",
+  "group": "living",
+  "src": "art catalog/Leviathans Armor - Updated Photo.jpg",
+  "room": "images/30 portfolio/mockup images/Leviathans Armor 3.JPG",
+  "description": "The patterns resemble the skin of a mythical reptile, shifting colors to blend into a forest of light and shadow.",
+  "size": "18″ × 24″",
+  "ratio": 0.833,
+  "colors": "gpyxm"
+ },
+ {
+  "title": "Tectonic Carnival",
+  "group": "living",
+  "src": "art catalog/Tectonic Carnival.jpg",
+  "room": "",
+  "description": "Red, orange, and blue cellular forms collide like shifting continents in a jubilant field of motion.",
+  "size": "",
+  "ratio": 0.496,
+  "colors": "obrm"
+ },
+ {
+  "title": "Sunfire Blossom",
+  "group": "botanical",
+  "src": "art catalog/Sunfire Blossom.jpg",
+  "room": "",
+  "description": "Golden yellow and scarlet radiate through lavender and white like a blossom opening in the warmth of sunlight.",
+  "size": "",
+  "ratio": 1.218,
+  "colors": "orm"
+ },
+ {
+  "title": "Prismatic Flourish",
+  "group": "botanical",
+  "src": "art catalog/Prismatic Flourish.jpg",
+  "room": "",
+  "description": "Blue, green, and violet petals sweep outward from a dark center in a luminous flourish of color.",
+  "size": "",
+  "ratio": 0.75,
+  "colors": "bkm"
+ },
+ {
+  "title": "Floral Kinetic",
+  "group": "botanical",
+  "src": "art catalog/Floral Kinetic - Final.jpg",
+  "room": "images/30 portfolio/mockup images/Floral_Kinetic_3.JPG",
+  "description": "Five blooms appear to pulsate with a life force that transcends Close to the center, an amber-gold flower serves as the gravitational heart of the piece,",
+  "size": "16″ × 24″",
+  "ratio": 0.667,
+  "colors": "rygm"
+ },
+ {
+  "title": "Orchid Faultline",
+  "group": "living",
+  "src": "art catalog/Orchid Faultline2.jpg",
+  "room": "",
+  "description": "Violet, pink, black, and silver strata fracture across the surface like a floral landscape under tectonic pressure.",
+  "size": "",
+  "ratio": 0.97,
+  "colors": "pkx"
+ },
+ {
+  "title": "Golden Pollen Drift",
+  "group": "botanical",
+  "src": "art catalog/Golden Pollen Drift - Final.jpg",
+  "room": "",
+  "description": "Electric yellow streams through violet and plum like pollen carried across an illuminated botanical landscape.",
+  "size": "",
+  "ratio": 0.666,
+  "colors": "ybx"
+ },
+ {
+  "title": "Solar Corolla",
+  "group": "botanical",
+  "src": "art catalog/Solar Corolla - Final.jpg",
+  "room": "",
+  "description": "Radiant green and gold petals flare from a textured center, capturing a flower at its most energetic and sunlit.",
+  "size": "",
+  "ratio": 0.667,
+  "colors": "kygm"
+ },
+ {
+  "title": "Blush Awakening",
+  "group": "botanical",
+  "src": "art catalog/Blush Awakening - Final.jpg",
+  "room": "",
+  "description": "Blush, rose, and silvery petals unfurl from a shadowed heart, capturing the quiet drama of a flower opening into light.",
+  "size": "",
+  "ratio": 1.5,
+  "colors": "k"
+ },
+ {
+  "title": "Ember Garden",
+  "group": "botanical",
+  "src": "art catalog/Ember Garden - Final.jpg",
+  "room": "",
+  "description": "Fiery blossoms flare across a field of magenta and gold, transforming botanical abundance into a radiant garden at dusk.",
+  "size": "",
+  "ratio": 1.5,
+  "colors": "obm"
+ },
+ {
+  "title": "Wild Wonder",
+  "group": "botanical",
+  "src": "art catalog/Wild Wonder - Final.png",
+  "room": "",
+  "description": "Jewel-toned blossoms glow against a midnight ground, celebrating the untamed color and quiet mystery of a garden after dark.",
+  "size": "",
+  "ratio": 0.84,
+  "colors": "rym"
+ },
+ {
+  "title": "Saturated Solitude",
+  "group": "fluid",
+  "src": "art catalog/Saturated Solitude.jpg",
+  "room": "",
+  "description": "Vivid blue, lime, and magenta gather around dark, quiet pools, balancing flowing energy with moments of stillness.",
+  "size": "",
+  "ratio": 0.721,
+  "colors": "bpgm"
+ },
+ {
+  "title": "Scarlet Rupture",
+  "group": "fluid",
+  "src": "art catalog/Scarlet Rupture.jpg",
+  "room": "",
+  "description": "Scarlet fields part around a deep black current, their cellular edges traced with fine threads of gold.",
+  "size": "",
+  "ratio": 0.91,
+  "colors": "rx"
+ },
+ {
+  "title": "Prismatic Passage",
+  "group": "fluid",
+  "src": "art catalog/Untitled Fluid Frontier - 20260905.jpg",
+  "room": "",
+  "description": "A ribbon of gold winds through turquoise, violet, and luminous white, tracing a vivid passage through shifting pools of color.",
+  "size": "",
+  "ratio": 0.721,
+  "colors": "bpgm"
+ },
+ {
+  "title": "Cerulean Swirl",
+  "group": "fluid",
+  "src": "art catalog/Cerulean Swirl - Final.jpg",
+  "room": "",
+  "description": "Cerulean currents turn inward, gathering motion into a hypnotic aquatic spiral.",
+  "size": "",
+  "ratio": 0.667,
+  "colors": "bkp"
+ },
+ {
+  "title": "Gale’s Current",
+  "group": "fluid",
+  "src": "art catalog/Gales Current - Final.jpg",
+  "room": "",
+  "description": "Wind-driven movement sweeps through fluid layers in a surge of atmospheric energy.",
+  "size": "",
+  "ratio": 0.667,
+  "colors": "bo"
+ },
+ {
+  "title": "Ignis Fatuus",
+  "group": "fluid",
+  "src": "art catalog/Ignis Fatuus - Final.jpg",
+  "room": "",
+  "description": "A wandering glow flickers across dark currents like light suspended over water.",
+  "size": "",
+  "ratio": 0.667,
+  "colors": "oyx"
+ },
+ {
+  "title": "Starlight Tides",
+  "group": "fluid",
+  "src": "art catalog/Starlight Tides - Final.jpg",
+  "room": "",
+  "description": "Cellular constellations drift through a luminous tide of color and suspended light.",
+  "size": "",
+  "ratio": 0.715,
+  "colors": "rbm"
+ },
+ {
+  "title": "Bioluminescent Drift",
+  "group": "fluid",
+  "src": "art catalog/Bioluminescent Drift.jpg",
+  "room": "",
+  "description": "Violet depths carry glowing emerald and amber forms through a mysterious midnight current.",
+  "size": "",
+  "ratio": 0.667,
+  "colors": "bpgm"
+ },
+ {
+  "title": "Verdant Cascade",
+  "group": "fluid",
+  "src": "art catalog/Verdant Cascade.jpg",
+  "room": "",
+  "description": "Fresh turquoise, white, and leaf green descend in a bright cascade of fluid movement.",
+  "size": "",
+  "ratio": 1.118,
+  "colors": "gt"
+ }
+]
+const collections={all:'All Works',fluid:'Fluid Movement',botanical:'Botanical Energy',living:'Organic Structures',future:'Future Tides'}
+const colors={b:'Blue',t:'Teal',g:'Green',p:'Purple',r:'Red',o:'Orange',y:'Gold',k:'Pink',n:'Neutral',x:'Black',m:'Multicolor'}
+const $=id=>document.getElementById(id)
+const viewer=document.querySelector('dialog')
+const heart='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-2 12 5 18-2 27 5 21 12Z"/></svg>'
+const key='chaotic-gallery-favorites'
+let favorites=new Set()
+try{favorites=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+let category='all',savedOnly=false,list=[],index=0,roomMode=false
+const tones={b:'#507fc5',t:'#4caaa8',g:'#779b66',p:'#9572bc',r:'#c94b50',o:'#dc8348',y:'#deb95f',k:'#dc90ac',n:'#dfd8c9',x:'#050505',m:'conic-gradient(#c94b50,#deb95f,#779b66,#4caaa8,#507fc5,#9572bc,#c94b50)'}
+let color=''
+function labelColor(){ $('toneName').textContent=colors[color]||'' }
+$('allColors').onclick=()=>{color='';render()}
+for(const [id,name] of Object.entries(colors)){
+ const button=document.createElement('button')
+ button.title=name
+ button.setAttribute('aria-label',name)
+ button.style.setProperty('--tone',tones[id])
+ button.dataset.tone=id
+ button.onclick=()=>{color=color===id?'':id;render()}
+ button.onmouseenter=button.onfocus=()=>{$('toneName').textContent=name}
+ button.onmouseleave=button.onblur=labelColor
+ $('swatches').append(button)
+}
+for(const [id,name] of Object.entries(collections)){
+ const tab=document.createElement('button')
+ tab.textContent=name
+ tab.dataset.group=id
+ tab.onclick=()=>{category=id;render()}
+ $('tabs').append(tab)
+}
+function save(work){
+ if(favorites.has(work.title)) favorites.delete(work.title)
+ else favorites.add(work.title)
+ try{localStorage.setItem(key,JSON.stringify([...favorites]))}catch{}
+ sync()
+ if(savedOnly&&!viewer.open)render()
+}
+function sync(){
+ $('saved').innerHTML=heart+' Saved ('+favorites.size+')'
+ $('saved').setAttribute('aria-pressed',savedOnly)
+ document.querySelectorAll('.heart').forEach(el=>el.setAttribute('aria-pressed',favorites.has(el.dataset.name)))
+ if(viewer.open){
+ const active=favorites.has(list[index].title)
+ $('favorite').setAttribute('aria-pressed',active)
+ $('favorite').innerHTML=heart+(active?'Saved to favorites':'Save to favorites')
+ }
+}
+function render(){
+ labelColor()
+ $('allColors').setAttribute('aria-pressed',!color)
+ for(const button of $('swatches').children)button.setAttribute('aria-pressed',color===button.dataset.tone)
+ const grid=$('grid')
+ grid.replaceChildren()
+ for(const tab of $('tabs').children)tab.setAttribute('aria-pressed',category===tab.dataset.group)
+ list=works.filter(w=>(category==='all'||w.group===category)&&w.colors.includes(color)&&(!$('shape').value||$('shape').value===(w.ratio<.9?'Portrait':w.ratio>1.1?'Landscape':'Square'))&&(!savedOnly||favorites.has(w.title)))
+ $('count').textContent=list.length+(list.length===1?' work':' works')
+ $('empty').hidden=!!list.length
+ $('empty').querySelector('p').textContent=savedOnly&&!favorites.size?'Tap the heart beside a work to save it here.':'No works match these filters.'
+ let row
+ list.forEach((w,i)=>{
+ if(i%3===0){row=document.createElement('div');row.className='group';grid.append(row)}
+ const card=document.createElement('article')
+ card.style.flex=w.ratio+' 1 0'
+ if(list.length-i+i%3<3)card.style.maxWidth='43%'
+ card.innerHTML='<button class="open"><img></button><div class="caption"><button></button><button class="heart">'+heart+'</button></div><div class="meta"></div>'
+ const img=card.querySelector('img')
+ img.loading=i<3?'eager':'lazy'
+ img.style.aspectRatio=w.ratio
+ img.style.objectFit='contain'
+ img.src=w.src
+ img.alt=w.title+' by Chris Broussard'
+ const [open,title,fav]=card.querySelectorAll('button')
+ title.textContent=w.title
+ title.onclick=open.onclick=()=>{viewer.showModal();show(i)}
+ fav.dataset.name=w.title
+ fav.setAttribute('aria-label','Save '+w.title)
+ fav.onclick=()=>save(w)
+ card.querySelector('.meta').textContent=collections[w.group]
+ row.append(card)
+ })
+ sync()
+}
+function image(){
+ const w=list[index],img=new Image()
+ img.src=roomMode?w.room:w.src
+ img.alt=w.title+(roomMode?' in a room':' by Chris Broussard')
+ $('stage').replaceChildren(img)
+ $('room').hidden=!w.room
+ $('room').textContent=roomMode?'View artwork':'View in a room'
+}
+function show(i){
+ index=(i+list.length)%list.length
+ const w=list[index]
+ roomMode=false
+ image()
+ $('position').textContent=(index+1)+' / '+list.length
+ $('collection').textContent=collections[w.group]
+ $('title').textContent=w.title
+ $('description').textContent=w.description
+ $('info').textContent=(w.size?'Original size · '+w.size+' · ':'')+'Custom print sizes available'
+ $('inquire').href='mailto:chaoticcolordesigns@gmail.com?subject='+encodeURIComponent('Artwork inquiry — '+w.title)+'&body='+encodeURIComponent('Hello Chris,\n\nI’m interested in '+w.title+'. Could you send me availability, sizes and pricing?')
+ viewer.scrollTop=0
+ sync()
+}
+$('shape').onchange=render
+$('saved').onclick=()=>{savedOnly=!savedOnly;render()}
+$('reset').onclick=()=>{savedOnly=false;category='all';color=$('shape').value='';render()}
+$('close').onclick=()=>viewer.close()
+viewer.onclose=()=>{if(savedOnly)render()}
+$('next').onclick=()=>show(index+1)
+$('prev').onclick=()=>show(index-1)
+$('room').onclick=()=>{roomMode=!roomMode;image()}
+$('favorite').onclick=()=>save(list[index])
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
+render()
+</script>
+<script src="artwork-signatures.js" defer></script>
 </html>

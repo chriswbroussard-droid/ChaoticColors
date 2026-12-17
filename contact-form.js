@@ -17,7 +17,7 @@
       String(data.get("message") || "").trim(),
     ].join("\n");
 
-    window.location.href = "mailto:ChaoticColorDesigns@gmail.com"
+    window.location.href = "mailto:chaoticcolordesigns@gmail.com"
       + "?subject=" + encodeURIComponent("Artwork print inquiry")
       + "&body=" + encodeURIComponent(body);
   });

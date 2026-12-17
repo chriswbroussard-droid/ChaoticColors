@@ -40,7 +40,8 @@ body:has(dialog[open]){overflow:hidden}
 h3{font-size:24px;margin:0}
 @media(max-width:760px){
 header{flex-direction:column;text-align:center;padding:24px 0}
-nav{width:100%;gap:8px;font-size:13px}
+nav{width:100%;flex-wrap:wrap;justify-content:center;gap:14px 20px;font-size:13px}
+nav a{white-space:nowrap}
 .grid{grid-template-columns:repeat(2,1fr);gap:28px 16px;margin:26px 0}
 .grid button{font-size:17px;align-self:start}
 #interiors{grid-template-columns:1fr}
@@ -50,13 +51,13 @@ small{font-size:10px}
 </style>
 <header>
 <a class="brand" href="#">Chris Broussard<small>Chaotic Color Designs</small></a>
-<nav><a href="#works">Gallery</a><a href="#interiors">Art Consultants</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<nav aria-label="Primary"><a href="gallery.html">Gallery</a><a href="digital-futures.html">Digital Futures</a><a href="curated-spaces.html">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 <div class="hero">
 <button aria-label="Enlarge Crimson Current in the lobby" data-title="Crimson Current"><img src="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png" alt="Crimson Current displayed in a hotel lobby" width="1448" height="1086" style="height:auto"></button>
 <div class="row"><div><small>Crimson Current</small><h1>Chaos Never Looked So Good</h1></div>
-<a class="link" href="#works">Explore the gallery</a></div>
+<a class="link" href="gallery.html">Explore the gallery</a></div>
 </div>
 <section id="works">
 <h2>Selected Works</h2>
@@ -78,7 +79,7 @@ small{font-size:10px}
 <a class="link" href="curated-spaces.html">Explore project services</a></div>
 </section>
 </main>
-<footer><span>© Chris Broussard</span><a href="buying-art.html">Originals &amp; prints</a><a href="mailto:ChaoticColorDesigns@gmail.com">ChaoticColorDesigns@gmail.com</a></footer>
+<footer><span>© Chris Broussard</span><a href="buying-art.html">Originals &amp; prints</a><a href="mailto:chaoticcolordesigns@gmail.com">chaoticcolordesigns@gmail.com</a></footer>
 <dialog aria-labelledby="title">
 <button autofocus>Close ×</button>
 <img alt=""><h3 id="title"></h3>
@@ -92,7 +93,7 @@ document.querySelectorAll('main button').forEach(button=>{
     const title=button.dataset.title||image.alt||button.textContent
     viewer.querySelector('img').src=image.src
     viewer.querySelector('h3').textContent=title
-    viewer.querySelector('a').href='mailto:ChaoticColorDesigns@gmail.com?subject='+encodeURIComponent('Artwork inquiry — '+title)
+    viewer.querySelector('a').href='mailto:chaoticcolordesigns@gmail.com?subject='+encodeURIComponent('Artwork inquiry — '+title)
     viewer.showModal()
   }
 })
