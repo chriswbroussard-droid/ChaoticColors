@@ -57,23 +57,23 @@ nav [aria-current]{color:var(--gold)}
 </header>
 <main>
 <div class="hero">
-<button aria-label="Enlarge Crimson Current in the lobby" data-title="Crimson Current"><img src="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png" alt="Crimson Current displayed in a hotel lobby" width="1448" height="1086" style="height:auto"></button>
+<button aria-label="Enlarge Crimson Current in the lobby" data-title="Crimson Current"><img src="media/004-signature-crimson-current-lobby.jpg" alt="Crimson Current displayed in a hotel lobby" width="1448" height="1086" style="height:auto"></button>
 <div class="hero-caption"><small>Crimson Current</small><h1>Chaos Never Looked So Good</h1></div>
 </div>
 <section id="works">
 <h2>Selected Works</h2>
 <div class="grid">
-<button><img loading="lazy" src="art catalog/Blue Horizon 2 - Final.jpeg" alt="">Blue Horizon</button>
-<button><img loading="lazy" src="art catalog/Crimson Current - Final.jpg" alt="">Crimson Current</button>
-<button><img loading="lazy" src="art catalog/Life After Ice - Final.jpg" alt="">Life After Ice</button>
-<button><img loading="lazy" src="art catalog/Floral Kinetic - Final.jpg" alt="">Floral Kinetic</button>
-<button><img loading="lazy" src="art catalog/Embers in the Undertow - Final.jpg" alt="">Embers in the Undertow</button>
-<button><img loading="lazy" src="art catalog/Solar Corolla - Final.jpg" alt="">Solar Corolla</button>
+<button><img loading="lazy" src="media/081-blue-horizon-2-final-small.jpg" data-full="media/081-blue-horizon-2-final.jpg" alt="">Blue Horizon</button>
+<button><img loading="lazy" src="media/003-crimson-current-final-small.jpg" data-full="media/003-crimson-current-final.jpg" alt="">Crimson Current</button>
+<button><img loading="lazy" src="media/023-life-after-ice-final-small.jpg" data-full="media/023-life-after-ice-final.jpg" alt="">Life After Ice</button>
+<button><img loading="lazy" src="media/047-floral-kinetic-final-small.jpg" data-full="media/047-floral-kinetic-final.jpg" alt="">Floral Kinetic</button>
+<button><img loading="lazy" src="media/082-embers-in-the-undertow-final-small.jpg" data-full="media/082-embers-in-the-undertow-final.jpg" alt="">Embers in the Undertow</button>
+<button><img loading="lazy" src="media/051-solar-corolla-final-small.jpg" data-full="media/051-solar-corolla-final.jpg" alt="">Solar Corolla</button>
 </div>
 <a class="link" href="gallery.html">View all artwork</a>
 </section>
 <section id="interiors">
-<img loading="lazy" src="images/30 portfolio/mockup images/Signature Amber Flow Lobby.png" alt="Lobby visualization featuring Amber Flow">
+<img loading="lazy" src="media/069-signature-amber-flow-lobby.jpg" alt="Lobby visualization featuring Amber Flow">
 <div><small>For art consultants &amp; designers</small>
 <h2>Art for Interiors</h2>
 <p>I can suggest works that pair well together and show you how they’ll look at scale.</p>
@@ -92,7 +92,7 @@ document.querySelectorAll('main button').forEach(button=>{
   button.onclick=()=>{
     const image=button.querySelector('img')
     const title=button.dataset.title||image.alt||button.textContent
-    viewer.querySelector('img').src=image.src
+    viewer.querySelector('img').src=image.dataset.full||image.src
     viewer.querySelector('h3').textContent=title
     viewer.querySelector('a').href='mailto:chaoticcolordesigns@gmail.com?subject='+encodeURIComponent('Artwork inquiry — '+title)
     viewer.showModal()
@@ -100,4 +100,6 @@ document.querySelectorAll('main button').forEach(button=>{
 })
 viewer.querySelector('button').onclick=()=>viewer.close()
 </script>
+<div style="text-align:center;padding:20px 12px;color:#aaa;font:12px/1.6 Arial,sans-serif">© Chris Broussard · Chaotic Color Designs · All rights reserved. Please request permission before reproducing artwork.</div>
+<script src="art-display.js" defer></script>
 </html>

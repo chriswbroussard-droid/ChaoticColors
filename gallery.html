@@ -94,11 +94,6 @@ footer{gap:18px}
  #swatches button{width:100%}
  #swatches button::before{width:min(5vw,21px);height:min(5vw,21px)}
 }
-/* Clip the artwork within its display frame without altering the signed original. */
-.crop-frame{display:block;position:relative;overflow:hidden;aspect-ratio:var(--ratio)}
-.crop-frame img,#stage .crop-frame img{position:absolute;height:auto;width:var(--width);left:var(--left);top:var(--top)}
-#stage .crop-frame{width:min(100%,calc(80vh * var(--ratio)));margin:auto}
-@media(max-width:760px){#stage .crop-frame{width:min(100%,calc(42vh * var(--ratio)))}}
 </style>
 <header>
 <a class="brand" href="index.html">Chris Broussard<small>Chaotic Color Designs</small></a>
@@ -119,7 +114,7 @@ footer{gap:18px}
 <div id="grid"></div>
 <div id="empty" hidden><p></p><button id="reset">Show all works</button></div>
 </main>
-<footer><span>© Chris Broussard</span><a href="images/30 portfolio/mockup images/Signature Amber Flow Lobby.png">See Amber Flow in a lobby ↗</a><a href="contact.html">Contact the artist ↗</a></footer>
+<footer><span>© Chris Broussard</span><a href="media/069-signature-amber-flow-lobby.jpg">See Amber Flow in a lobby ↗</a><a href="contact.html">Contact the artist ↗</a></footer>
 <dialog aria-labelledby="title">
 <div class="controls"><button id="close">× &nbsp; Close</button><div class="actions"><button id="prev" aria-label="Previous artwork">←</button><span id="position"></span><button id="next" aria-label="Next artwork">→</button></div></div>
 <div class="detail"><div id="stage"></div><div>
@@ -136,514 +131,565 @@ const works=[
  {
   "title": "Blue Horizon",
   "group": "fluid",
-  "src": "art catalog/Blue Horizon.jpg",
-  "room": "images/30 portfolio/mockup images/Blue Horizon 2.JPG",
+  "src": "media/001-blue-horizon.jpg",
+  "room": "media/002-blue-horizon-2.jpg",
   "description": "A satellite view of changing atmosphere or the churning of ocean waves.",
   "size": "20″ × 20″",
   "ratio": 0.808,
-  "colors": "bt"
+  "colors": "bt",
+  "thumb": "media/001-blue-horizon-small.jpg"
  },
  {
   "title": "Crimson Current",
   "group": "fluid",
-  "src": "art catalog/Crimson Current - Final.jpg",
-  "room": "images/30 portfolio/mockup images/Signature Crimson Current Lobby.png",
+  "src": "media/003-crimson-current-final.jpg",
+  "room": "media/004-signature-crimson-current-lobby.jpg",
   "description": "This artwork captures the central, most dynamic act of creation within that cosmic nursery-the birth of a star system from chaos.",
   "size": "24″ × 36″",
   "ratio": 0.667,
-  "colors": "rbm"
+  "colors": "rbm",
+  "thumb": "media/003-crimson-current-final-small.jpg"
  },
  {
   "title": "Amethyst Abyss",
   "group": "living",
-  "src": "art catalog/Amethyst Abyss 2.JPG",
-  "room": "images/30 portfolio/mockup images/amethyst abyss 3.JPG",
+  "src": "media/005-amethyst-abyss-2.jpg",
+  "room": "media/006-amethyst-abyss-3.jpg",
   "description": "Amethyst Abyss explores the structural depth of crystalline geometry through the lens of fluid motion.",
   "size": "18″ × 24″",
   "ratio": 0.772,
-  "colors": "bp"
+  "colors": "bp",
+  "thumb": "media/005-amethyst-abyss-2-small.jpg"
  },
  {
   "title": "Vivid Petals",
   "group": "botanical",
-  "src": "art catalog/Vivid Petals - Signed.jpg",
-  "room": "images/30 portfolio/mockup images/Vivid_Pedals_3.JPG",
+  "src": "media/007-vivid-petals-signed.jpg",
+  "room": "media/008-vivid-pedals-3.jpg",
   "description": "Pulling the eye into a swirling vortex of botanical abstraction. nsuring the explosive composition remains sophisticated rather than overwhelming.",
   "size": "24″ × 36″",
-  "ratio": 1.28438,
-  "crop": [52, 62, 3166, 2465, 3267],
-  "colors": "bpkm"
+  "ratio": 1.290494,
+  "colors": "bpkm",
+  "thumb": "media/007-vivid-petals-signed-small.jpg"
  },
  {
   "title": "Bloomquake",
   "group": "botanical",
-  "src": "art catalog/Bloomquake - Final.jpg",
-  "room": "images/30 portfolio/mockup images/Bloomquake 3.JPG",
+  "src": "media/009-bloomquake-final.jpg",
+  "room": "media/010-bloomquake-3.jpg",
   "description": "Fluid layers of paint flow into one another like liquid magma, suggesting that the beauty is not in the bloom itself, but in the powerful forces that created it.",
   "size": "18″ × 24″",
   "ratio": 1.5,
-  "colors": "oynm"
+  "colors": "oynm",
+  "thumb": "media/009-bloomquake-final-small.jpg"
  },
  {
   "title": "Rift in Bloom",
   "group": "botanical",
-  "src": "art catalog/Rift in Bloom - Final.jpg",
+  "src": "media/011-rift-in-bloom-final.jpg",
   "room": "",
   "description": "White and magenta erupt through black like a flower opening along a fracture, balancing elegance with sudden force.",
   "size": "",
   "ratio": 1.5,
-  "colors": "rnx"
+  "colors": "rnx",
+  "thumb": "media/011-rift-in-bloom-final-small.jpg"
  },
  {
   "title": "Bright Ignition",
   "group": "fluid",
-  "src": "art catalog/Bright Ignition - Final.jpg",
+  "src": "media/012-bright-ignition-final.jpg",
   "room": "",
   "description": "It is a snapshot of life’s internal combustion, frozen at the moment of peak vitality. This is a visual metaphor for the friction between logic and emotion.",
   "size": "18″ × 24″",
-  "ratio": 1.0,
-  "colors": "rypm"
+  "ratio": 1,
+  "colors": "rypm",
+  "thumb": "media/012-bright-ignition-final-small.jpg"
  },
  {
   "title": "Cobalt Continuum",
   "group": "fluid",
-  "src": "art catalog/Cobalt Continuum.png",
+  "src": "media/013-cobalt-continuum.jpg",
   "room": "",
   "description": "Layered cobalt currents sweep across a field of digital glyphs, translating motion into a sleek signal from the future.",
   "size": "",
   "ratio": 0.68,
-  "colors": "b"
+  "colors": "b",
+  "thumb": "media/013-cobalt-continuum-small.jpg"
  },
  {
   "title": "Nocturnal Reflection",
   "group": "living",
-  "src": "art catalog/Nocturnal Reflection.jpg",
-  "room": "images/30 portfolio/mockup images/Nocturnal Reflection 3.JPG",
+  "src": "media/014-nocturnal-reflection.jpg",
+  "room": "media/015-nocturnal-reflection-3.jpg",
   "description": "A meditative study of night and water, where deep blues and subtle reflections evoke the quiet energy of the nocturnal world.",
   "size": "20″ × 20″",
   "ratio": 1.035,
-  "colors": "ybx"
+  "colors": "ybx",
+  "thumb": "media/014-nocturnal-reflection-small.jpg"
  },
  {
   "title": "Frost's Heart",
   "group": "botanical",
-  "src": "art catalog/Frosts Heart - Final.jpg",
-  "room": "images/30 portfolio/mockup images/frost heart 2.jpg",
+  "src": "media/016-frosts-heart-final.jpg",
+  "room": "media/017-frost-heart-2.jpg",
   "description": "Every feathered edge of the flower suggests a delicate fragility, as if the entire image might melt if the room grew too warm.",
   "size": "20″ × 20″",
-  "ratio": 1.0,
-  "colors": "n"
+  "ratio": 1,
+  "colors": "n",
+  "thumb": "media/016-frosts-heart-final-small.jpg"
  },
  {
   "title": "Prismatic Event Horizon",
   "group": "future",
-  "src": "art catalog/Prismatic Event Horizon - Web Crop.jpg",
+  "src": "media/018-prismatic-event-horizon-web-crop.jpg",
   "room": "",
   "description": "A radiant vortex pulls the spectrum inward, where color, gravity, and light collapse into a single kinetic center.",
   "size": "",
   "ratio": 1.022,
-  "colors": "prom"
+  "colors": "prom",
+  "thumb": "media/018-prismatic-event-horizon-web-crop-small.jpg"
  },
  {
   "title": "Indigo Marrow",
   "group": "living",
-  "src": "images/30 portfolio/Chromatic Flux/Indigo Marrow.JPG",
-  "room": "images/30 portfolio/mockup images/Indigo Marrow 3.JPG",
+  "src": "media/019-indigo-marrow.jpg",
+  "room": "media/020-indigo-marrow-3.jpg",
   "description": "These cold, vibrant colors suggest a life form that thrives without sunlight, generating its own internal radiance",
   "size": "18″ × 24″",
   "ratio": 0.99,
-  "colors": "bp"
+  "colors": "bp",
+  "thumb": "media/019-indigo-marrow-small.jpg"
  },
  {
   "title": "Crystals in Rebellion",
   "group": "future",
-  "src": "images/30 portfolio/Fluid Frontier/Christals in Rebellion.JPG",
-  "room": "images/30 portfolio/mockup images/Christals in Rebellion 2.JPG",
+  "src": "media/021-christals-in-rebellion.jpg",
+  "room": "media/022-christals-in-rebellion-2.jpg",
   "description": "A kinetic eruption of crystalline forms breaking free from the constraints of order, capturing the moment chaos transforms into beauty.",
   "size": "20″ × 20″",
-  "ratio": 1.0,
-  "colors": "pyn"
+  "ratio": 1,
+  "colors": "pyn",
+  "thumb": "media/021-christals-in-rebellion-small.jpg"
  },
  {
   "title": "Life After Ice",
   "group": "fluid",
-  "src": "art catalog/Life After Ice - Final.jpg",
-  "room": "images/30 portfolio/mockup images/life after ice 3.JPG",
+  "src": "media/023-life-after-ice-final.jpg",
+  "room": "media/024-life-after-ice-3.jpg",
   "description": "A green current slips between ridges of white and deep blue like water under a breaking ice shelf.",
   "size": "20″ × 20″",
   "ratio": 0.667,
-  "colors": "bgt"
+  "colors": "bgt",
+  "thumb": "media/023-life-after-ice-final-small.jpg"
  },
  {
   "title": "Embers in the Undertow",
   "group": "fluid",
-  "src": "art catalog/Embers in the Undertow.jpg",
-  "room": "images/30 portfolio/mockup images/Embers in the Undertow 3.JPG",
+  "src": "media/025-embers-in-the-undertow.jpg",
+  "room": "media/026-embers-in-the-undertow-3.jpg",
   "description": "Cooling magma under the water rising to the surface to change our world forever",
   "size": "18″ × 24″",
-  "ratio": 0.492,
-  "colors": "onx"
+  "ratio": 0.4951,
+  "colors": "onx",
+  "thumb": "media/025-embers-in-the-undertow-small.jpg"
  },
  {
   "title": "Magenta Monsoon",
   "group": "fluid",
-  "src": "art catalog/Magenta Monsoon left crop.jpg",
-  "room": "images/30 portfolio/mockup images/Magenta Monsoon 3.JPG",
+  "src": "media/027-magenta-monsoon-left-crop.jpg",
+  "room": "media/028-magenta-monsoon-3.jpg",
   "description": "The swirling textures show the violent interaction of fire and water, highlighting where the heat is being extinguished by the rising monsoon",
   "size": "20″ × 20″",
   "ratio": 0.581,
-  "colors": "rpb"
+  "colors": "rpb",
+  "thumb": "media/027-magenta-monsoon-left-crop-small.jpg"
  },
  {
   "title": "Magma Monsoon",
   "group": "fluid",
-  "src": "art catalog/Magma Monsoon - Cropped.jpg",
-  "room": "images/30 portfolio/mockup images/Magma Monsoon 3.JPG",
+  "src": "media/029-magma-monsoon-cropped.jpg",
+  "room": "media/030-magma-monsoon-3.jpg",
   "description": "Every bubble and streak of acrylic represented a year of the family’s history—messy, uncontained, and bright.",
   "size": "18″ × 24″",
-  "ratio": 0.758,
-  "colors": "orgm"
+  "ratio": 0.754,
+  "colors": "orgm",
+  "thumb": "media/029-magma-monsoon-cropped-small.jpg"
  },
  {
   "title": "Desert Veins",
   "group": "living",
-  "src": "images/Desert Veins.JPG",
-  "room": "images/30 portfolio/mockup images/desert veins.jpg",
+  "src": "media/031-desert-veins.jpg",
+  "room": "media/032-desert-veins.jpg",
   "description": "Black fissures spiderweb across the top, mimicking the parched earth of a canyon floor after a long-awaited rain has finally retreated.",
   "size": "18″ × 24″",
-  "ratio": 0.566,
-  "colors": "yno"
+  "ratio": 0.554201,
+  "colors": "yno",
+  "thumb": "media/031-desert-veins-small.jpg"
  },
  {
   "title": "Solar Echos",
   "group": "future",
-  "src": "images/Solar_Echos.jpg",
-  "room": "images/30 portfolio/mockup images/Solar Echos 3.JPG",
+  "src": "media/033-solar-echos.jpg",
+  "room": "media/034-solar-echos-3.jpg",
   "description": "Every ridge of paint captures the energy of a solar wind, radiating outward in waves of pink and orange that seem to glow against the clean white wall.",
   "size": "18″ × 24″",
   "ratio": 0.751,
-  "colors": "oy"
+  "colors": "oy",
+  "thumb": "media/033-solar-echos-small.jpg"
  },
  {
   "title": "Ember Wraiths",
   "group": "future",
-  "src": "art catalog/Ember Wraiths.jpg",
+  "src": "media/035-ember-wraiths.jpg",
   "room": "",
   "description": "Flame-like figures coil through darkness, appearing and disappearing inside a field of molten gold and crimson.",
   "size": "",
   "ratio": 0.885,
-  "colors": "rox"
+  "colors": "rox",
+  "thumb": "media/035-ember-wraiths-small.jpg"
  },
  {
   "title": "Molten Cathedral",
   "group": "future",
-  "src": "art catalog/Molten Cathedral.jpg",
+  "src": "media/036-molten-cathedral.jpg",
   "room": "",
   "description": "Molten reds and golds rise like vaulted stone, shaping a fiery sanctuary from heat, shadow, and flowing earth.",
   "size": "",
   "ratio": 1.079,
-  "colors": "orx"
+  "colors": "orx",
+  "thumb": "media/036-molten-cathedral-small.jpg"
  },
  {
   "title": "Where the Reefs Break",
   "group": "living",
-  "src": "art catalog/Where the Reefs Break.jpg",
+  "src": "media/037-where-the-reefs-break.jpg",
   "room": "",
   "description": "Pale blue currents thread through clusters of coral red, slate, and rust. The intricate cells gather and scatter like fragments of a reef where it gives way to open water.",
   "size": "",
-  "ratio": 0.987,
-  "colors": "btx"
+  "ratio": 0.993682,
+  "colors": "btx",
+  "thumb": "media/037-where-the-reefs-break-small.jpg"
  },
  {
   "title": "Green Veins",
   "group": "living",
-  "src": "art catalog/Green Veins.jpg",
+  "src": "media/038-green-veins.jpg",
   "room": "",
   "description": "Pale veins branch between dark green cells, with flashes of blue and yellow tracing the flow across the painting.",
   "size": "",
   "ratio": 1.35,
-  "colors": "gnx"
+  "colors": "gnx",
+  "thumb": "media/038-green-veins-small.jpg"
  },
  {
   "title": "Sapphire Sanctuary",
   "group": "living",
-  "src": "art catalog/Sapphire Sanctuary - Updated Photo.jpg",
+  "src": "media/039-sapphire-sanctuary-updated-photo.jpg",
   "room": "",
   "description": "A luminous sapphire pool opens within a tapestry of cream, gold, and crimson forms. Like a hidden sanctuary beneath the surface, its quiet blue center offers stillness amid the intricate rhythms of organic life.",
   "size": "",
   "ratio": 0.77,
-  "colors": "bkm"
+  "colors": "bkm",
+  "thumb": "media/039-sapphire-sanctuary-updated-photo-small.jpg"
  },
  {
   "title": "Rose Quartz Veins",
   "group": "living",
-  "src": "art catalog/Untitled Living Forms - Pink 20260905.jpg",
+  "src": "media/040-untitled-living-forms-pink-20260905.jpg",
   "room": "",
   "description": "Blush and charcoal bands sweep across a field of fine white cells.",
   "size": "",
-  "ratio": 0.785,
-  "colors": "kp"
+  "ratio": 0.777591,
+  "colors": "kp",
+  "thumb": "media/040-untitled-living-forms-pink-20260905-small.jpg"
  },
  {
   "title": "Aurelian Surge",
   "group": "living",
-  "src": "art catalog/Aurelian Surge - Living Forms.jpg",
+  "src": "media/041-aurelian-surge-living-forms.jpg",
   "room": "",
   "description": "Slashes of gold and vermilion cross a dark mineral ground.",
   "size": "",
   "ratio": 0.794,
-  "colors": "or"
+  "colors": "or",
+  "thumb": "media/041-aurelian-surge-living-forms-small.jpg"
  },
  {
   "title": "Leviathan's Armor",
   "group": "living",
-  "src": "art catalog/Leviathans Armor - Updated Photo.jpg",
-  "room": "images/30 portfolio/mockup images/Leviathans Armor 3.JPG",
+  "src": "media/042-leviathans-armor-updated-photo.jpg",
+  "room": "media/043-leviathans-armor-3.jpg",
   "description": "The patterns resemble the skin of a mythical reptile, shifting colors to blend into a forest of light and shadow.",
   "size": "18″ × 24″",
   "ratio": 0.833,
-  "colors": "gpyxm"
+  "colors": "gpyxm",
+  "thumb": "media/042-leviathans-armor-updated-photo-small.jpg"
  },
  {
   "title": "Tectonic Carnival",
   "group": "living",
-  "src": "art catalog/Tectonic Carnival.jpg",
+  "src": "media/044-tectonic-carnival.jpg",
   "room": "",
   "description": "Red, orange, and blue cellular forms collide like shifting continents in a jubilant field of motion.",
   "size": "",
   "ratio": 0.496,
-  "colors": "obrm"
+  "colors": "obrm",
+  "thumb": "media/044-tectonic-carnival-small.jpg"
  },
  {
   "title": "Sunfire Blossom",
   "group": "botanical",
-  "src": "art catalog/Sunfire Blossom.jpg",
+  "src": "media/045-sunfire-blossom.jpg",
   "room": "",
   "description": "Golden yellow and scarlet radiate through lavender and white like a blossom opening in the warmth of sunlight.",
   "size": "",
   "ratio": 1.218,
-  "colors": "orm"
+  "colors": "orm",
+  "thumb": "media/045-sunfire-blossom-small.jpg"
  },
  {
   "title": "Prismatic Flourish",
   "group": "botanical",
-  "src": "art catalog/Prismatic Flourish.jpg",
+  "src": "media/046-prismatic-flourish.jpg",
   "room": "",
   "description": "Blue, green, and violet petals sweep outward from a dark center in a luminous flourish of color.",
   "size": "",
   "ratio": 0.75,
-  "colors": "bkm"
+  "colors": "bkm",
+  "thumb": "media/046-prismatic-flourish-small.jpg"
  },
  {
   "title": "Floral Kinetic",
   "group": "botanical",
-  "src": "art catalog/Floral Kinetic - Final.jpg",
-  "room": "images/30 portfolio/mockup images/Floral_Kinetic_3.JPG",
+  "src": "media/047-floral-kinetic-final.jpg",
+  "room": "media/048-floral-kinetic-3.jpg",
   "description": "Five blooms appear to pulsate with a life force that transcends Close to the center, an amber-gold flower serves as the gravitational heart of the piece,",
   "size": "16″ × 24″",
   "ratio": 0.667,
-  "colors": "rygm"
+  "colors": "rygm",
+  "thumb": "media/047-floral-kinetic-final-small.jpg"
  },
  {
   "title": "Orchid Faultline",
   "group": "living",
-  "src": "art catalog/Orchid Faultline2.jpg",
+  "src": "media/049-orchid-faultline2.jpg",
   "room": "",
   "description": "Violet, pink, black, and silver strata fracture across the surface like a floral landscape under tectonic pressure.",
   "size": "",
   "ratio": 0.97,
-  "colors": "pkx"
+  "colors": "pkx",
+  "thumb": "media/049-orchid-faultline2-small.jpg"
  },
  {
   "title": "Golden Pollen Drift",
   "group": "botanical",
-  "src": "art catalog/Golden Pollen Drift - Final.jpg",
+  "src": "media/050-golden-pollen-drift-final.jpg",
   "room": "",
   "description": "Electric yellow streams through violet and plum like pollen carried across an illuminated botanical landscape.",
   "size": "",
-  "ratio": 0.666,
-  "colors": "ybx"
+  "ratio": 0.611063,
+  "colors": "ybx",
+  "thumb": "media/050-golden-pollen-drift-final-small.jpg"
  },
  {
   "title": "Solar Corolla",
   "group": "botanical",
-  "src": "art catalog/Solar Corolla - Final.jpg",
+  "src": "media/051-solar-corolla-final.jpg",
   "room": "",
   "description": "Radiant green and gold petals flare from a textured center, capturing a flower at its most energetic and sunlit.",
   "size": "",
   "ratio": 0.667,
-  "colors": "kygm"
+  "colors": "kygm",
+  "thumb": "media/051-solar-corolla-final-small.jpg"
  },
  {
   "title": "Blush Awakening",
   "group": "botanical",
-  "src": "art catalog/Blush Awakening - Final.jpg",
+  "src": "media/052-blush-awakening-final.jpg",
   "room": "",
   "description": "Blush, rose, and silvery petals unfurl from a shadowed heart, capturing the quiet drama of a flower opening into light.",
   "size": "",
   "ratio": 1.5,
-  "colors": "k"
+  "colors": "k",
+  "thumb": "media/052-blush-awakening-final-small.jpg"
  },
  {
   "title": "Ember Garden",
   "group": "botanical",
-  "src": "art catalog/Ember Garden - Final.jpg",
+  "src": "media/053-ember-garden-final.jpg",
   "room": "",
   "description": "Fiery blossoms flare across a field of magenta and gold, transforming botanical abundance into a radiant garden at dusk.",
   "size": "",
   "ratio": 1.5,
-  "colors": "obm"
+  "colors": "obm",
+  "thumb": "media/053-ember-garden-final-small.jpg"
  },
  {
   "title": "Wild Wonder",
   "group": "botanical",
-  "src": "art catalog/Wild Wonder - Final.png",
+  "src": "media/054-wild-wonder-final.jpg",
   "room": "",
   "description": "Jewel-toned blossoms glow against a midnight ground, celebrating the untamed color and quiet mystery of a garden after dark.",
   "size": "",
-  "ratio": 0.84,
-  "colors": "rym"
+  "ratio": 0.82163,
+  "colors": "rym",
+  "thumb": "media/054-wild-wonder-final-small.jpg"
  },
  {
   "title": "Saturated Solitude",
   "group": "fluid",
-  "src": "art catalog/Saturated Solitude.jpg",
+  "src": "media/055-saturated-solitude.jpg",
   "room": "",
   "description": "Vivid blue, lime, and magenta gather around dark, quiet pools, balancing flowing energy with moments of stillness.",
   "size": "",
   "ratio": 0.721,
-  "colors": "bpgm"
+  "colors": "bpgm",
+  "thumb": "media/055-saturated-solitude-small.jpg"
  },
  {
   "title": "Scarlet Rupture",
   "group": "fluid",
-  "src": "art catalog/Scarlet Rupture.jpg",
+  "src": "media/056-scarlet-rupture.jpg",
   "room": "",
   "description": "Scarlet fields part around a deep black current, their cellular edges traced with fine threads of gold.",
   "size": "",
   "ratio": 0.91,
-  "colors": "rx"
+  "colors": "rx",
+  "thumb": "media/056-scarlet-rupture-small.jpg"
  },
  {
   "title": "Cerulean Swirl",
   "group": "fluid",
-  "src": "art catalog/Cerulean Swirl - Final.jpg",
+  "src": "media/057-cerulean-swirl-final.jpg",
   "room": "",
   "description": "Cerulean currents turn inward, gathering motion into a hypnotic aquatic spiral.",
   "size": "",
   "ratio": 0.667,
-  "colors": "bkp"
+  "colors": "bkp",
+  "thumb": "media/057-cerulean-swirl-final-small.jpg"
  },
  {
   "title": "Gale’s Current",
   "group": "fluid",
-  "src": "art catalog/Gales Current - Final.jpg",
+  "src": "media/058-gales-current-final.jpg",
   "room": "",
   "description": "Wind-driven movement sweeps through fluid layers in a surge of atmospheric energy.",
   "size": "",
-  "ratio": 0.667,
-  "colors": "bo"
+  "ratio": 0.656901,
+  "colors": "bo",
+  "thumb": "media/058-gales-current-final-small.jpg"
  },
  {
   "title": "Ignis Fatuus",
   "group": "fluid",
-  "src": "art catalog/Ignis Fatuus - Final.jpg",
+  "src": "media/059-ignis-fatuus-final.jpg",
   "room": "",
   "description": "A wandering glow flickers across dark currents like light suspended over water.",
   "size": "",
   "ratio": 0.667,
-  "colors": "oyx"
+  "colors": "oyx",
+  "thumb": "media/059-ignis-fatuus-final-small.jpg"
  },
  {
   "title": "Starlight Tides",
   "group": "fluid",
-  "src": "art catalog/Starlight Tides - Final.jpg",
+  "src": "media/060-starlight-tides-final.jpg",
   "room": "",
   "description": "Cellular constellations drift through a luminous tide of color and suspended light.",
   "size": "",
   "ratio": 0.715,
-  "colors": "rbm"
+  "colors": "rbm",
+  "thumb": "media/060-starlight-tides-final-small.jpg"
  },
  {
   "title": "Bioluminescent Drift",
   "group": "fluid",
-  "src": "art catalog/Bioluminescent Drift - Cropped.jpg",
+  "src": "media/061-bioluminescent-drift-cropped.jpg",
   "room": "",
   "description": "Violet depths carry glowing emerald and amber forms through a mysterious midnight current.",
   "size": "",
   "ratio": 0.667,
-  "colors": "bpgm"
+  "colors": "bpgm",
+  "thumb": "media/061-bioluminescent-drift-cropped-small.jpg"
  },
  {
   "title": "Verdant Cascade",
   "group": "fluid",
-  "src": "art catalog/Verdant Cascade.jpg",
+  "src": "media/062-verdant-cascade.jpg",
   "room": "",
   "description": "Fresh turquoise, white, and leaf green descend in a bright cascade of fluid movement.",
   "size": "",
   "ratio": 1.118,
-  "colors": "gt"
+  "colors": "gt",
+  "thumb": "media/062-verdant-cascade-small.jpg"
  },
  {
   "title": "Molten Amethyst",
   "group": "living",
-  "src": "art catalog/Molten Amethyst.jpg",
+  "src": "media/063-molten-amethyst.jpg",
   "room": "",
   "description": "A ribbon of violet curls around a single ember of orange. Below it, black veins divide pools of pale gold like fractures in a geode.",
   "size": "",
-  "ratio": 0.551,
-  "colors": "pokyx"
+  "ratio": 0.549715,
+  "colors": "pokyx",
+  "thumb": "media/063-molten-amethyst-small.jpg"
  },
  {
   "title": "Coral Cathedral",
   "group": "living",
-  "src": "art catalog/Coral Cathedral.jpg",
+  "src": "media/064-coral-cathedral.jpg",
   "room": "",
   "description": "Fine white arches rise through layers of coral and rose. A pale turquoise current cuts across the reef, catching flashes of gold.",
   "size": "",
   "ratio": 0.48033,
-  "colors": "krtny"
+  "colors": "krtny",
+  "thumb": "media/064-coral-cathedral-small.jpg"
  },
  {
   "title": "Glacier Sediment",
   "group": "fluid",
-  "src": "art catalog/Glacier Sediment - Cropped.jpg",
+  "src": "media/065-glacier-sediment-cropped.jpg",
   "room": "",
   "description": "Bands of turquoise, lilac and pale green settle into layers like sediment beneath ice. Flecks of rust and gold interrupt the cool, horizontal flow.",
   "size": "",
   "ratio": 1,
-  "colors": "btgpkm"
+  "colors": "btgpkm",
+  "thumb": "media/065-glacier-sediment-cropped-small.jpg"
  },
  {
   "title": "Riot of Color",
   "group": "living",
-  "src": "art catalog/Riot of Color - Cropped.jpg",
+  "src": "media/066-riot-of-color-cropped.jpg",
   "room": "",
   "description": "A branching streak of lemon yellow and lime cuts through clusters of crimson and cobalt. Fine violet lines trace the edges of each cell like the leading in stained glass.",
   "size": "",
   "ratio": 0.54667,
-  "colors": "rgbypm"
+  "colors": "rgbypm",
+  "thumb": "media/066-riot-of-color-cropped-small.jpg"
  },
  {
   "title": "Chromatic Awakening",
   "group": "fluid",
-  "src": "art catalog/Chromatic Awakening - Cropped.jpg",
+  "src": "media/067-chromatic-awakening-cropped.jpg",
   "room": "",
   "description": "Bands of scarlet, orange and yellow rise alongside green, blue and violet. As the colors reach the black edge of the canvas, they break into fine webs of white.",
   "size": "",
   "ratio": 1.46341,
-  "colors": "roygbpxm"
+  "colors": "roygbpxm",
+  "thumb": "media/067-chromatic-awakening-cropped-small.jpg"
  },
  {
   "title": "Gilded Inferno",
   "group": "fluid",
-  "src": "art catalog/Gilded Inferno - Cropped.jpg",
+  "src": "media/068-gilded-inferno-cropped.jpg",
   "room": "",
   "description": "A river of molten gold cuts diagonally through pools of crimson. Fine black lines divide the gold into hundreds of cells, like a crust forming over cooling lava.",
   "size": "",
   "ratio": 1.06082,
-  "colors": "ryox"
- }]
+  "colors": "ryox",
+  "thumb": "media/068-gilded-inferno-cropped-small.jpg"
+ }
+]
 const collections={all:'All Works',fluid:'Fluid Movement',botanical:'Botanical Energy',living:'Organic Structures',future:'Future Tides'}
 const colors={b:'Blue',t:'Teal',g:'Green',p:'Purple',r:'Red',o:'Orange',y:'Gold',k:'Pink',n:'Neutral',x:'Black',m:'Multicolor'}
 const $=id=>document.getElementById(id)
@@ -692,19 +738,6 @@ function sync(){
  $('favorite').innerHTML=heart+(active?'Saved to favorites':'Save to favorites')
  }
 }
-function frameArtwork(img,w){
- if(!w.crop)return img
- const [x,y,width,height,originalWidth]=w.crop
- const frame=document.createElement('span')
- frame.className='crop-frame'
- frame.style.setProperty('--ratio',width/height)
- frame.style.setProperty('--width',100*originalWidth/width+'%')
- frame.style.setProperty('--left',-100*x/width+'%')
- frame.style.setProperty('--top',-100*y/height+'%')
- img.style.aspectRatio='auto'
- frame.append(img)
- return frame
-}
 function render(){
  labelColor()
  $('allColors').setAttribute('aria-pressed',!color)
@@ -727,10 +760,10 @@ function render(){
  img.loading=i<3?'eager':'lazy'
  img.style.aspectRatio=w.ratio
  img.style.objectFit='contain'
- img.src=w.src
+ img.src=w.thumb
  img.alt=w.title+' by Chris Broussard'
  const [open,title,fav]=card.querySelectorAll('button')
- if(w.crop)open.replaceChildren(frameArtwork(img,w))
+ 
  title.textContent=w.title
  title.onclick=open.onclick=()=>{viewer.showModal();show(i)}
  fav.dataset.name=w.title
@@ -745,7 +778,7 @@ function image(){
  const w=list[index],img=new Image()
  img.src=roomMode?w.room:w.src
  img.alt=w.title+(roomMode?' in a room':' by Chris Broussard')
- $('stage').replaceChildren(roomMode?img:frameArtwork(img,w))
+ $('stage').replaceChildren(img)
  $('room').hidden=!w.room
  $('room').textContent=roomMode?'View artwork':'View in a room'
 }
@@ -775,5 +808,7 @@ $('favorite').onclick=()=>save(list[index])
 viewer.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
 render()
 </script>
-<script src="artwork-signatures.js" defer></script>
+
+<div style="text-align:center;padding:20px 12px;color:#aaa;font:12px/1.6 Arial,sans-serif">© Chris Broussard · Chaotic Color Designs · All rights reserved. Please request permission before reproducing artwork.</div>
+<script src="art-display.js" defer></script>
 </html>
