@@ -11,7 +11,7 @@ body{margin:auto;width:89%;max-width:1440px}
 a,button{color:inherit;text-decoration:none}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit}
 a:hover,button:hover{color:var(--gold)}
-header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
 header{padding:32px 0}
 nav,footer{font-size:14px;color:#d3d1cc}
 .brand{font:29px Georgia,serif}
@@ -20,9 +20,9 @@ small{display:block;font:11px/1.6 Arial,sans-serif;letter-spacing:.21em;text-tra
 img,button{display:block;width:100%}
 .hero{max-width:min(100%,94vh);margin:auto}
 .hero img{box-shadow:0 16px 42px #0006}
-.row{margin-top:22px}
+.hero-caption{margin-top:22px;text-align:center;container-type:inline-size}
 h1,h2,h3{font:normal clamp(32px,4vw,62px)/1.1 Georgia,serif;margin:12px 0}
-h1{font-size:clamp(27px,3vw,44px);font-style:italic}
+h1{font-size:min(44px,6.5cqi);font-style:italic;white-space:nowrap}
 .link{display:inline-block;border-bottom:1px solid var(--gold);padding:10px 0;font-size:15px}
 .link:after{content:' ↗';margin-left:12px;color:var(--gold)}
 section{margin:clamp(70px,10vw,155px) auto}
@@ -38,6 +38,7 @@ dialog img{height:73vh;object-fit:contain;margin:1vh auto}
 dialog button{width:auto;margin-left:auto;padding:8px}
 body:has(dialog[open]){overflow:hidden}
 h3{font-size:24px;margin:0}
+@media(max-width:1040px){header{flex-direction:column;text-align:center}nav{flex-wrap:wrap;justify-content:center}}
 @media(max-width:760px){
 header{flex-direction:column;text-align:center;padding:24px 0}
 nav{width:100%;flex-wrap:wrap;justify-content:center;gap:14px 20px;font-size:13px}
@@ -45,19 +46,19 @@ nav a{white-space:nowrap}
 .grid{grid-template-columns:repeat(2,1fr);gap:28px 16px;margin:26px 0}
 .grid button{font-size:17px;align-self:start}
 #interiors{grid-template-columns:1fr}
-.row{align-items:start;flex-direction:column;gap:0}
+
 small{font-size:10px}
 }
+nav [aria-current]{color:var(--gold)}
 </style>
 <header>
 <a class="brand" href="#">Chris Broussard<small>Chaotic Color Designs</small></a>
-<nav aria-label="Primary"><a href="gallery.html">Gallery</a><a href="digital-futures.html">Digital Futures</a><a href="curated-spaces.html">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<nav aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="gallery.html">Gallery</a><a href="digital-futures.html">Digital Futures</a><a href="curated-spaces.html">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 <div class="hero">
 <button aria-label="Enlarge Crimson Current in the lobby" data-title="Crimson Current"><img src="images/30 portfolio/mockup images/Signature Crimson Current Lobby.png" alt="Crimson Current displayed in a hotel lobby" width="1448" height="1086" style="height:auto"></button>
-<div class="row"><div><small>Crimson Current</small><h1>Chaos Never Looked So Good</h1></div>
-<a class="link" href="gallery.html">Explore the gallery</a></div>
+<div class="hero-caption"><small>Crimson Current</small><h1>Chaos Never Looked So Good</h1></div>
 </div>
 <section id="works">
 <h2>Selected Works</h2>

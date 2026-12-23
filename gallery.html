@@ -94,10 +94,15 @@ footer{gap:18px}
  #swatches button{width:100%}
  #swatches button::before{width:min(5vw,21px);height:min(5vw,21px)}
 }
+/* Clip the artwork within its display frame without altering the signed original. */
+.crop-frame{display:block;position:relative;overflow:hidden;aspect-ratio:var(--ratio)}
+.crop-frame img,#stage .crop-frame img{position:absolute;height:auto;width:var(--width);left:var(--left);top:var(--top)}
+#stage .crop-frame{width:min(100%,calc(80vh * var(--ratio)));margin:auto}
+@media(max-width:760px){#stage .crop-frame{width:min(100%,calc(42vh * var(--ratio)))}}
 </style>
 <header>
 <a class="brand" href="index.html">Chris Broussard<small>Chaotic Color Designs</small></a>
-<nav><b aria-current="page">Gallery</b><a href="digital-futures.html">Digital Futures</a><a href="curated-spaces.html">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<nav><a href="index.html">Home</a><b aria-current="page">Gallery</b><a href="digital-futures.html">Digital Futures</a><a href="curated-spaces.html">Art Consultants</a><a href="buying-art.html">How to Buy</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 <div class="line"><h1>Gallery</h1><span id="count" aria-live="polite"></span><button id="saved" aria-pressed="false"></button></div>
@@ -165,7 +170,8 @@ const works=[
   "room": "images/30 portfolio/mockup images/Vivid_Pedals_3.JPG",
   "description": "Pulling the eye into a swirling vortex of botanical abstraction. nsuring the explosive composition remains sophisticated rather than overwhelming.",
   "size": "24″ × 36″",
-  "ratio": 1.265,
+  "ratio": 1.28438,
+  "crop": [52, 62, 3166, 2465, 3267],
   "colors": "bpkm"
  },
  {
@@ -637,18 +643,7 @@ const works=[
   "size": "",
   "ratio": 1.06082,
   "colors": "ryox"
- },
- {
-  "title": "The Midnight Reef",
-  "group": "living",
-  "src": "art catalog/The Midnight Reef - Cropped.jpg",
-  "room": "",
-  "description": "Ivory cells cluster along the edges of deep indigo channels. A thin crest of silver sweeps across the reef like a wave catching moonlight.",
-  "size": "",
-  "ratio": 0.5,
-  "colors": "bnx"
- }
-]
+ }]
 const collections={all:'All Works',fluid:'Fluid Movement',botanical:'Botanical Energy',living:'Organic Structures',future:'Future Tides'}
 const colors={b:'Blue',t:'Teal',g:'Green',p:'Purple',r:'Red',o:'Orange',y:'Gold',k:'Pink',n:'Neutral',x:'Black',m:'Multicolor'}
 const $=id=>document.getElementById(id)
@@ -697,6 +692,19 @@ function sync(){
  $('favorite').innerHTML=heart+(active?'Saved to favorites':'Save to favorites')
  }
 }
+function frameArtwork(img,w){
+ if(!w.crop)return img
+ const [x,y,width,height,originalWidth]=w.crop
+ const frame=document.createElement('span')
+ frame.className='crop-frame'
+ frame.style.setProperty('--ratio',width/height)
+ frame.style.setProperty('--width',100*originalWidth/width+'%')
+ frame.style.setProperty('--left',-100*x/width+'%')
+ frame.style.setProperty('--top',-100*y/height+'%')
+ img.style.aspectRatio='auto'
+ frame.append(img)
+ return frame
+}
 function render(){
  labelColor()
  $('allColors').setAttribute('aria-pressed',!color)
@@ -722,6 +730,7 @@ function render(){
  img.src=w.src
  img.alt=w.title+' by Chris Broussard'
  const [open,title,fav]=card.querySelectorAll('button')
+ if(w.crop)open.replaceChildren(frameArtwork(img,w))
  title.textContent=w.title
  title.onclick=open.onclick=()=>{viewer.showModal();show(i)}
  fav.dataset.name=w.title
@@ -736,7 +745,7 @@ function image(){
  const w=list[index],img=new Image()
  img.src=roomMode?w.room:w.src
  img.alt=w.title+(roomMode?' in a room':' by Chris Broussard')
- $('stage').replaceChildren(img)
+ $('stage').replaceChildren(roomMode?img:frameArtwork(img,w))
  $('room').hidden=!w.room
  $('room').textContent=roomMode?'View artwork':'View in a room'
 }
